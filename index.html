@@ -653,19 +653,16 @@ function openLoginModal() {
     <div class="login-grid">
       <div>
         <button class="social-btn google login-btn" data-login="Google">G &nbsp;使用 Google 帳號登入</button>
-        <button class="social-btn facebook login-btn" data-login="Facebook">f &nbsp;使用 Facebook 帳號登入</button>
-        <button class="social-btn ig login-btn" data-login="Instagram">📸 &nbsp;使用 Instagram 帳號登入</button>
         <button class="social-btn tiktok login-btn" data-login="TikTok">🎵 &nbsp;使用 TikTok 帳號登入</button>
         <button class="sec login-btn" id="btnLoginEmail">✉️ &nbsp;使用 Email / 密碼登入</button>
         <div style="font-size:11px;color:var(--muted);line-height:1.7">
           第一次登入會自動建立免費會員（1 張免費試用頁 + 1 次作品上傳）。<br>
-          ※ Instagram 登入依 Meta 規定，只限專業帳號（商業／創作者帳號），一般個人帳號無法授權。
         </div>
       </div>
       <div class="qr-box">
         <h3 style="margin:0 0 10px;font-size:15px">📱 QR Code 掃碼登入</h3>
         <div id="dfLoginQr"><div class="qr-caption">QR Code 產生中…</div></div>
-        <div class="qr-caption">用手機掃描上方 QR Code，<br>在手機上選 Google / Facebook / IG / TikTok 登入。</div>
+        <div class="qr-caption">用手機掃描上方 QR Code，<br>在手機上選 Google / TikTok 登入。</div>
         <hr style="border:none;border-top:1px solid var(--border);margin:14px 0">
         <button class="social-btn tiktok login-btn" id="btnTiktokQr">🎵 &nbsp;TikTok App 掃碼授權（電腦登入）</button>
         <div id="dfTiktokQr"></div>
@@ -1745,7 +1742,7 @@ function renderHeaderAndBadges() {
   if (loginBtn) {
     const isGuest = !u || u.email === 'guest@doodlefun1208.com';
     loginBtn.textContent = isGuest ? '🔐 登入' : '👤 ' + (u.displayName || displayAccountEmail(u.email));
-    loginBtn.title = isGuest ? 'Google / Facebook / Instagram / TikTok / QR Code 登入' : '已登入，點開會員中心';
+    loginBtn.title = isGuest ? 'Google / TikTok / QR Code 登入' : '已登入，點開會員中心';
   }
   document.getElementById('btnAdmin').textContent = t('adminBtn');
 
@@ -2721,8 +2718,6 @@ function openMemberModal() {
         <h3 style="margin:0 0 10px;font-size:15px">🌐 One-Click Social Sign In</h3>
         <div class="social-grid">
           <button class="social-btn google" data-social="Google">G &nbsp;Google</button>
-          <button class="social-btn facebook" data-social="Facebook">f &nbsp;Facebook</button>
-          <button class="social-btn ig" data-social="Instagram">📸 &nbsp;Instagram</button>
           <button class="social-btn tiktok" data-social="TikTok">🎵 &nbsp;TikTok</button>
         </div>
         <button class="sec" id="btnSocialSignOut" style="width:100%;margin:0 0 8px">↪ Sign Out</button>
@@ -2737,7 +2732,7 @@ function openMemberModal() {
         </div>
         <button class="teal" id="btnAuthSubmit" style="width:100%">Sign In / Register (Get 1 Free Trial + 1 Gallery Upload)</button>
         <div style="font-size:11px;color:var(--muted);margin-top:6px">
-          * Google / Facebook 經 Supabase 登入；TikTok / Instagram 經 Supabase Edge Function 登入（需先部署並填入金鑰）。Instagram 依 Meta 規定只限專業帳號。也可以按右上角「🔐 登入」用 QR Code 掃碼登入。
+          * Google / TikTok 登入；也可以按右上角「🔐 登入」用 QR Code 掃碼登入。
         </div>
       </div>
     </div>
