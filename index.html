@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>doodlefun1208｜Free Online Coloring Pages & Printable Studio</title>
-<meta name="description" content="doodlefun1208 Online Coloring & Printing Studio: Kids & Adult coloring pages including Mandalas, Animals, Holidays, and Nature themes. Auto-fill, special brushes, auto-save, PNG download & print.">
+<meta name="description" content="doodlefun1208 Online Coloring & Printing Studio: Kids & Adult coloring pages including Mandalas and Holidays themes. Auto-fill, special brushes, auto-save, PNG download & print.">
 <meta name="keywords" content="doodlefun1208, Online Coloring Pages, Free Coloring Pages, Mandala Coloring, Kids Coloring, Adult Coloring, Printable Coloring Pages">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -363,6 +363,7 @@ footer {
 }
 #printArea { display: none; }
 </style>
+
 </head>
 <body>
 
@@ -503,7 +504,7 @@ footer {
 </section>
 
 <footer>
-  <div><strong>doodlefun1208</strong> — Online Coloring & Printable Studio for Kids & Adults (Mandala, Animals, Holidays & Nature)</div>
+  <div><strong>doodlefun1208</strong> — Online Coloring & Printable Studio for Kids & Adults (Mandala & Holidays)</div>
   <div style="margin-top:4px">Works on Mobile, Tablet & Desktop｜Secure Apple Pay & Credit Card (Stripe) Payments｜© 2026 doodlefun1208</div>
 </footer>
 
@@ -756,6 +757,48 @@ doodlefunSupabase.auth.onAuthStateChange((event, session) => {
 });
 
 // ============================================================================
+// RANDOM ARTISTIC TITLE GENERATOR
+// ============================================================================
+const RANDOM_TITLE_ADJS_EN = [
+  'Whimsical', 'Dreamy', 'Starlight', 'Enchanted', 'Sunny', 'Velvet',
+  'Misty', 'Radiant', 'Cozy', 'Cosmic', 'Playful', 'Luminous'
+];
+const RANDOM_TITLE_NOUNS_EN = [
+  'Wonderland', 'Sanctuary', 'Prism', 'Horizon', 'Odyssey', 'Labyrinth',
+  'Haven', 'Kaleidoscope', 'Voyage', 'Harmony', 'Fantasy', 'Mirage'
+];
+const RANDOM_TITLE_ADJS_ZH = [
+  '奇幻', '星光', '夢境', '晨曦', '甜心', '秘境',
+  '彩虹', '微風', '璀璨', '童話', '暖陽', '雲端'
+];
+const RANDOM_TITLE_NOUNS_ZH = [
+  '塗鴉奇遇', '彩繪秘境', '星辰樂園', '幻想畫卷', '快樂時光', '靈感之境',
+  '魔法派對', '色彩花園', '奇蹟之旅', '繽紛世界'
+];
+
+function generateRandomArtTitle(lang = currentLang) {
+  const code = Math.floor(100 + Math.random() * 900);
+  if (lang === 'zh-TW') {
+    const a = RANDOM_TITLE_ADJS_ZH[Math.floor(Math.random() * RANDOM_TITLE_ADJS_ZH.length)];
+    const n = RANDOM_TITLE_NOUNS_ZH[Math.floor(Math.random() * RANDOM_TITLE_NOUNS_ZH.length)];
+    return `${a}${n} #${code}`;
+  }
+  const a = RANDOM_TITLE_ADJS_EN[Math.floor(Math.random() * RANDOM_TITLE_ADJS_EN.length)];
+  const n = RANDOM_TITLE_NOUNS_EN[Math.floor(Math.random() * RANDOM_TITLE_NOUNS_EN.length)];
+  return `${a} ${n} #${code}`;
+}
+
+function normalizeCategoriesToKids(cats) {
+  const list = Array.isArray(cats) ? cats.slice() : ['kids'];
+  const hadRemovedCat = list.some(c => c === 'animals' || c === 'nature');
+  const filtered = list.filter(c => c !== 'animals' && c !== 'nature');
+  if (hadRemovedCat && !filtered.includes('kids')) {
+    filtered.unshift('kids');
+  }
+  return filtered.length ? filtered : ['kids'];
+}
+
+// ============================================================================
 // 1. MULTI-LANGUAGE DICTIONARY (English Primary Default + 4 Languages)
 // ============================================================================
 const I18N = {
@@ -773,9 +816,7 @@ const I18N = {
       kids: 'Kids',
       adult: 'Adult',
       mandala: 'Mandala',
-      animals: 'Animals',
       holidays: 'Holidays',
-      nature: 'Nature',
       gallery: '🌟 Member Gallery'
     },
     tools: { fill: '01 Auto Fill', brush: '02 Free Brush', erase: '07 Eraser', pan: 'Pan Canvas' },
@@ -803,7 +844,7 @@ const I18N = {
     mgPublishCanvas: '🎨 Publish Colored Canvas',
     pubModalTitle: '🌟 Publish & Share Artwork on Website',
     pubCanvasTab: '🎨 Current Colored Canvas',
-    pubTitleLabel: 'Artwork Title',
+    pubTitleLabel: 'Artwork Title (Auto-Generated)',
     pubAuthorLabel: 'Artist Display Name',
     pubTagLabel: 'Theme Category',
     pubSubmitBtn: '🚀 Publish to Member Gallery Now',
@@ -824,12 +865,10 @@ const I18N = {
     autosaved: '✓ 進度已自動儲存',
     cats: {
       all: '全部主題',
-      kids: '兒童專區',
+      kids: '兒童區',
       adult: '成人舒壓',
       mandala: '曼陀羅',
-      animals: '可愛動物',
       holidays: '節慶主題',
-      nature: '自然花卉',
       gallery: '🌟 會員作品畫廊'
     },
     tools: { fill: '01 區域填色', brush: '02 自由畫筆', erase: '07 橡皮擦', pan: '移動畫布' },
@@ -857,7 +896,7 @@ const I18N = {
     mgPublishCanvas: '🎨 發布目前畫布作品',
     pubModalTitle: '🌟 發布並分享作品到網站畫廊',
     pubCanvasTab: '🎨 目前著色畫布',
-    pubTitleLabel: '作品名稱',
+    pubTitleLabel: '作品名稱（系統自動隨機命名）',
     pubAuthorLabel: '創作者顯示名稱',
     pubTagLabel: '主題分類',
     pubSubmitBtn: '🚀 立即發布至會員作品畫廊',
@@ -881,9 +920,7 @@ const I18N = {
       kids: 'Niños',
       adult: 'Adultos',
       mandala: 'Mandala',
-      animals: 'Animales',
       holidays: 'Festivos',
-      nature: 'Naturaleza',
       gallery: '🌟 Galería Miembros'
     },
     tools: { fill: '01 Relleno Auto', brush: '02 Pincel Libre', erase: '07 Borrador', pan: 'Mover Lienzo' },
@@ -935,9 +972,7 @@ const I18N = {
       kids: 'キッズ',
       adult: '大人向け',
       mandala: 'マンダラ',
-      animals: '動物',
       holidays: 'イベント・祝日',
-      nature: '自然・花',
       gallery: '🌟 会員ギャラリー'
     },
     tools: { fill: '01 自動塗りつぶし', brush: '02 自由ブラシ', erase: '07 消しゴム', pan: '移動' },
@@ -989,9 +1024,7 @@ const I18N = {
       kids: '어린이',
       adult: '성인 힐링',
       mandala: '만다라',
-      animals: '동물',
       holidays: '명절·축제',
-      nature: '자연·꽃',
       gallery: '🌟 회원 갤러리'
     },
     tools: { fill: '01 자동 채우기', brush: '02 자유 브러시', erase: '07 지우개', pan: '화면 이동' },
@@ -1046,7 +1079,7 @@ const radial = (n, fn) => Array.from({ length: n }, (_, i) => fn(i * 360 / n, i)
 const BUILTIN_ARTWORKS = [
   {
     id: 'mandala_lotus',
-    cats: ['adult', 'mandala', 'nature'],
+    cats: ['adult', 'mandala'],
     title: 'Mandala: Lotus Sanctuary',
     svg: () => svgWrap(`
       <circle cx="500" cy="500" r="460"/><circle cx="500" cy="500" r="420"/>
@@ -1074,7 +1107,7 @@ const BUILTIN_ARTWORKS = [
   },
   {
     id: 'animal_cat',
-    cats: ['kids', 'animals'],
+    cats: ['kids'],
     title: 'Cute Kitten & Yarn Ball',
     svg: () => svgWrap(`
       <rect x="40" y="40" width="920" height="920" rx="30"/>
@@ -1098,7 +1131,7 @@ const BUILTIN_ARTWORKS = [
   },
   {
     id: 'animal_owl',
-    cats: ['adult', 'animals', 'mandala'],
+    cats: ['kids'],
     title: 'Forest Mandala Owl',
     svg: () => svgWrap(`
       <path d="M80 830 Q500 790 920 840 L920 885 Q500 835 80 875 Z"/>
@@ -1158,8 +1191,8 @@ const BUILTIN_ARTWORKS = [
   },
   {
     id: 'nature_sunflower',
-    cats: ['kids', 'adult', 'nature'],
-    title: 'Nature: Blooming Sunflower',
+    cats: ['kids'],
+    title: 'Blooming Sunflower',
     svg: () => svgWrap(`
       <rect x="40" y="40" width="920" height="920" rx="28"/>
       <circle cx="500" cy="390" r="85"/>
@@ -1268,7 +1301,27 @@ function loadJSON(key, fallback) {
   } catch (e) { return fallback; }
 }
 function saveJSON(key, val) {
-  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  try {
+    localStorage.setItem(key, JSON.stringify(val));
+    return true;
+  } catch (e) {
+    // Free up canvas progress snapshots if localStorage is full, then retry once
+    try {
+      const toRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('df1208_prog_')) toRemove.push(k);
+      }
+      toRemove.forEach(k => localStorage.removeItem(k));
+      localStorage.setItem(key, JSON.stringify(val));
+      return true;
+    } catch (e2) {
+      if (typeof showToast === 'function') {
+        showToast('⚠️ 瀏覽器儲存空間已滿，部分大型圖庫建議精簡或使用較小圖片');
+      }
+      return false;
+    }
+  }
 }
 
 // ============================================================================
@@ -1304,7 +1357,6 @@ function recordPageVisit() {
   if (!stats[today].uniqueIds.includes(vid)) {
     stats[today].uniqueIds.push(vid);
   }
-  // Keep only last 30 days to avoid localStorage bloat
   const keys = Object.keys(stats).sort().reverse();
   if (keys.length > 30) {
     keys.slice(30).forEach(k => delete stats[k]);
@@ -1319,7 +1371,6 @@ function getVisitorStatsSummary() {
   const todayData = stats[today] || { visits: 0, uniqueIds: [] };
   const yestData = stats[yesterday] || { visits: 0, uniqueIds: [] };
 
-  // Last 7 days
   const last7 = [];
   for (let i = 0; i < 7; i++) {
     const d = new Date();
@@ -1341,23 +1392,9 @@ function getVisitorStatsSummary() {
   };
 }
 
-// Record visit immediately on load
 recordPageVisit();
 
-let usersDB = loadJSON(STORAGE_KEYS.USERS, {});
-let ordersDB = loadJSON(STORAGE_KEYS.ORDERS, []);
-let customArtworks = loadJSON(STORAGE_KEYS.CUSTOM_ART, []);
-let remoteArtworks = [];
-let remoteShowcase = [];
-let showcaseLikedIds = loadJSON(STORAGE_KEYS.SHOWCASE_LIKED, []);
-let hiddenShowcaseIds = loadJSON(STORAGE_KEYS.HIDDEN_SHOWCASE, []);
-let hiddenBuiltinArtIds = loadJSON(STORAGE_KEYS.HIDDEN_BUILTIN_ART, []);
-let publicFreeArtIds = loadJSON(STORAGE_KEYS.PUBLIC_FREE_ART, []);
-let paymentConfig = loadJSON(STORAGE_KEYS.PAY_LINKS, {
-  stripeLink: '',
-  applePayLink: ''
-});
-let showcaseDB = loadJSON(STORAGE_KEYS.SHOWCASE, [
+const DEFAULT_SHOWCASE_ITEMS = [
   {
     id: 'demo_show_1',
     title: 'Golden Lotus Mandala',
@@ -1377,9 +1414,53 @@ let showcaseDB = loadJSON(STORAGE_KEYS.SHOWCASE, [
     likedBy: [],
     createdAt: '2026-12-09',
     imageDataUrl: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#f0fdf4"/><polygon points="300,90 150,460 450,460" fill="#22c55e" stroke="#14532d" stroke-width="6"/><rect x="265" y="460" width="70" height="70" fill="#92400e" stroke="#451a03" stroke-width="6"/><circle cx="300" cy="210" r="18" fill="#ef4444"/><circle cx="250" cy="320" r="18" fill="#facc15"/><circle cx="350" cy="340" r="18" fill="#3b82f6"/></svg>`)
+  },
+  {
+    id: 'demo_show_3',
+    title: 'Starlight Kids Explorer',
+    author: 'Mia C. (Kids Studio)',
+    category: 'Kids',
+    likes: 31,
+    likedBy: [],
+    createdAt: '2026-12-10',
+    imageDataUrl: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#eff6ff"/><circle cx="300" cy="300" r="210" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="6"/><polygon points="300,120 335,235 455,235 358,305 395,420 300,350 205,420 242,305 145,235 265,235" fill="#fde047" stroke="#b45309" stroke-width="5"/></svg>`)
   }
-]);
-let adminCred = loadJSON(STORAGE_KEYS.ADMIN_CRED, null); // { email, passwordHash, hideBtn }
+];
+
+let usersDB = loadJSON(STORAGE_KEYS.USERS, {});
+let ordersDB = loadJSON(STORAGE_KEYS.ORDERS, []);
+let customArtworks = loadJSON(STORAGE_KEYS.CUSTOM_ART, []).map(art => ({
+  ...art,
+  cats: normalizeCategoriesToKids(art.cats)
+}));
+let hiddenBuiltinArtIds = loadJSON(STORAGE_KEYS.HIDDEN_BUILTIN_ART, []);
+let publicFreeArtIds = loadJSON(STORAGE_KEYS.PUBLIC_FREE_ART, []);
+let paymentConfig = loadJSON(STORAGE_KEYS.PAY_LINKS, {
+  stripeLink: '',
+  applePayLink: ''
+});
+
+let loadedShowcase = loadJSON(STORAGE_KEYS.SHOWCASE, null);
+if (!Array.isArray(loadedShowcase)) {
+  loadedShowcase = DEFAULT_SHOWCASE_ITEMS.slice();
+} else if (loadedShowcase.length < 3) {
+  DEFAULT_SHOWCASE_ITEMS.forEach(defItem => {
+    if (loadedShowcase.length < 3 && !loadedShowcase.some(x => x.id === defItem.id)) {
+      loadedShowcase.push(defItem);
+    }
+  });
+}
+let showcaseDB = loadedShowcase.map(item => ({
+  ...item,
+  category: (item.category === 'Animals' || item.category === 'Nature') ? 'Kids' : (item.category || 'Kids')
+}));
+saveJSON(STORAGE_KEYS.SHOWCASE, showcaseDB);
+let remoteArtworks = [];
+let remoteShowcase = [];
+let showcaseLikedIds = loadJSON(STORAGE_KEYS.SHOWCASE_LIKED, []);
+let hiddenShowcaseIds = loadJSON(STORAGE_KEYS.HIDDEN_SHOWCASE, []);
+
+let adminCred = loadJSON(STORAGE_KEYS.ADMIN_CRED, null);
 let adminUnlocked = false;
 
 async function sha256Hex(str) {
@@ -1393,10 +1474,9 @@ function applyAdminStealthVisibility() {
   btn.style.display = (adminCred && adminCred.hideBtn) ? 'none' : '';
 }
 
-// Never expose the built-in guest email in any user-facing interface or export.
 const PRIVATE_GUEST_EMAIL = 'guest@doodlefun1208.com';
 function displayAccountEmail(email) {
-  return String(email || '').toLowerCase() === PRIVATE_GUEST_EMAIL ? 'Private account' : String(email || '');
+  return String(email || '').toLowerCase() === PRIVATE_GUEST_EMAIL ? 'Guest Account' : String(email || '');
 }
 
 // Ensure default guest account exists with 1 Free Trial page
@@ -1405,19 +1485,18 @@ if (!usersDB[currentEmail]) {
   usersDB[currentEmail] = {
     email: currentEmail,
     password: '',
-    plan: 'free', // 'free' | 'monthly' | 'annual'
+    plan: 'free',
     isPaidMember: false,
     freeTrialUsed: false,
     credits: 0,
     unlockedIds: [],
-    galleryUploadCount: 0,   // Free members can upload 1 personal doodle to Member Gallery
+    galleryUploadCount: 0,
     createdAt: Date.now()
   };
   saveJSON(STORAGE_KEYS.USERS, usersDB);
   localStorage.setItem(STORAGE_KEYS.CURRENT_EMAIL, currentEmail);
 }
 
-// Migration: ensure existing users have galleryUploadCount field
 Object.keys(usersDB).forEach(em => {
   if (typeof usersDB[em].galleryUploadCount !== 'number') {
     usersDB[em].galleryUploadCount = 0;
@@ -1426,13 +1505,26 @@ Object.keys(usersDB).forEach(em => {
 saveJSON(STORAGE_KEYS.USERS, usersDB);
 
 function getCurrentUser() {
+  if (!usersDB[currentEmail]) {
+    usersDB[currentEmail] = {
+      email: currentEmail,
+      password: '',
+      plan: 'free',
+      isPaidMember: false,
+      freeTrialUsed: false,
+      credits: 0,
+      unlockedIds: [],
+      galleryUploadCount: 0,
+      createdAt: Date.now()
+    };
+    saveJSON(STORAGE_KEYS.USERS, usersDB);
+  }
   return usersDB[currentEmail];
 }
 function saveUsers() {
   saveJSON(STORAGE_KEYS.USERS, usersDB);
 }
 
-// Paid Member check: required for High-Res PNG download & publishing/sharing artworks on the website
 function isPaidMember(u = getCurrentUser()) {
   if (!u) return false;
   return u.plan === 'monthly' || u.plan === 'annual' || u.isPaidMember === true;
@@ -1456,8 +1548,8 @@ const PALETTE = [
 let state = {
   category: 'all',
   currentArt: null,
-  tool: 'fill',        // 'fill' | 'brush' | 'erase' | 'pan'
-  brushFx: 'standard', // 'standard' | 'watercolor' | 'crayon' | 'glitter' | 'neon'
+  tool: 'fill',
+  brushFx: 'standard',
   color: '#ef4444',
   size: 14,
   zoom: 1,
@@ -1695,7 +1787,7 @@ function isRemoteFreeArt(artId) {
   return remoteArtworks.some(a => a.id === artId);
 }
 function isArtUnlocked(artId) {
-  if (isRemoteFreeArt(artId)) return true;
+  if (isRemoteFreeArt(artId) || String(artId).startsWith('custom_')) return true;
   const u = getCurrentUser();
   if (!u) return publicFreeArtIds.includes(artId);
   if (publicFreeArtIds.includes(artId)) return true;
@@ -1762,6 +1854,10 @@ function renderCategoriesAndGallery() {
   const cats = ['all', 'kids', 'adult', 'mandala', 'holidays', 'gallery'];
   const catLabelsMap = t('cats');
 
+  if (!cats.includes(state.category)) {
+    state.category = 'kids';
+  }
+
   catTabs.innerHTML = cats.map(c =>
     `<button class="cat-tab ${state.category === c ? 'active' : ''}" data-cat="${c}">${catLabelsMap[c]}</button>`
   ).join('');
@@ -1788,14 +1884,17 @@ function renderCategoriesAndGallery() {
     mgSection.classList.remove('show');
   }
 
-  const list = getAllArtworks().filter(a => state.category === 'all' || (a.cats && a.cats.includes(state.category)));
+  const list = getAllArtworks().filter(a => {
+    const normCats = normalizeCategoriesToKids(a.cats);
+    return state.category === 'all' || normCats.includes(state.category);
+  });
   const u = getCurrentUser();
 
   strip.innerHTML = list.map(art => {
     const unlocked = isArtUnlocked(art.id);
     const isCurrent = state.currentArt && state.currentArt.id === art.id;
     let badgeHtml = '';
-    if (publicFreeArtIds.includes(art.id) || isRemoteFreeArt(art.id)) {
+    if (publicFreeArtIds.includes(art.id) || isRemoteFreeArt(art.id) || String(art.id).startsWith('custom_')) {
       badgeHtml = `<span class="lock-badge free">🌟 免費開放</span>`;
     } else if (unlocked) {
       badgeHtml = `<span class="lock-badge unlocked">${t('unlocked')}</span>`;
@@ -1804,8 +1903,8 @@ function renderCategoriesAndGallery() {
     } else {
       badgeHtml = `<span class="lock-badge">🔒</span>`;
     }
-    const title = art.title || art.en || art.zh;
-    const catLabels = normalizeCats(art.cats).map(c => catLabelsMap[c] || c).join(' · ');
+    const title = art.title || art.en || art.zh || generateRandomArtTitle();
+    const catLabels = normalizeCategoriesToKids(art.cats).map(c => catLabelsMap[c] || c).join(' · ');
     return `
       <div class="art-card ${isCurrent ? 'active' : ''}" data-id="${escapeHtml(art.id)}">
         ${badgeHtml}
@@ -1838,12 +1937,13 @@ function renderMemberGallery() {
 
   grid.innerHTML = showcaseList.map(item => {
     const liked = isShowcaseLiked(item);
+    const displayCat = (item.category === 'Animals' || item.category === 'Nature') ? 'Kids' : (item.category || 'Kids');
     return `
       <div class="mg-card">
         <img src="${item.imageDataUrl}" alt="${escapeHtml(item.title)}">
         <div class="mg-body">
           <div style="font-weight:700;font-size:14px">${escapeHtml(item.title)}</div>
-          <div style="font-size:12px;color:var(--muted)">${escapeHtml(item.author)} · ${escapeHtml(item.category || 'Art')}</div>
+          <div style="font-size:12px;color:var(--muted)">${escapeHtml(item.author)} · ${escapeHtml(displayCat)}</div>
           <div class="mg-footer">
             <span style="font-size:11px;color:var(--muted)">${escapeHtml(item.createdAt || '')}</span>
             <button class="${liked ? 'pri' : 'sec'}" style="padding:4px 10px;font-size:12px" data-like-id="${item.id}">
@@ -1913,7 +2013,6 @@ function renderToolsAndPalette() {
   document.getElementById('btnDownload').innerHTML = `${t('download')}${paidTagHtml}`;
   document.getElementById('btnPrintColored').textContent = t('printColored');
   document.getElementById('btnPrintBlank').textContent = t('printBlank');
-  // Share is available to free members once (1 free gallery upload), so no paid-only badge
   document.getElementById('btnShare').innerHTML = t('share');
 
   const toolsMap = t('tools');
@@ -1937,7 +2036,6 @@ function renderToolsAndPalette() {
     };
   });
 
-  // Special Brush Effects
   const fxMap = t('fx');
   const fxDefs = ['standard', 'watercolor', 'crayon', 'glitter', 'neon'];
   const fxGrid = document.getElementById('fxGrid');
@@ -1952,7 +2050,6 @@ function renderToolsAndPalette() {
     };
   });
 
-  // Palette
   const pGrid = document.getElementById('paletteGrid');
   pGrid.innerHTML = PALETTE.map(c =>
     `<div class="swatch ${state.color.toLowerCase() === c.toLowerCase() ? 'active' : ''}" style="background:${c}" data-c="${c}"></div>`
@@ -1978,7 +2075,7 @@ function updateLockOverlay() {
 
   if (unlocked) {
     overlay.classList.remove('show');
-    accessBadge.textContent = (publicFreeArtIds.includes(art.id) || isRemoteFreeArt(art.id)) ? '🌟 免費開放' : t('unlocked');
+    accessBadge.textContent = (publicFreeArtIds.includes(art.id) || isRemoteFreeArt(art.id) || String(art.id).startsWith('custom_')) ? '🌟 免費開放' : t('unlocked');
     accessBadge.className = 'lock-badge free';
   } else {
     overlay.classList.add('show');
@@ -2009,9 +2106,9 @@ async function loadArtwork(art) {
   state.undoStack = [];
   state.redoStack = [];
 
-  const title = art.title || art.en || art.zh;
+  const title = art.title || art.en || art.zh || generateRandomArtTitle();
   const catLabelsMap = t('cats');
-  const catLabels = normalizeCats(art.cats).map(c => catLabelsMap[c] || c).join(' / ');
+  const catLabels = normalizeCategoriesToKids(art.cats).map(c => catLabelsMap[c] || c).join(' / ');
   document.getElementById('currentArtTitle').textContent = title;
   document.getElementById('currentArtTag').textContent = catLabels;
 
@@ -2420,9 +2517,9 @@ function openPublishArtworkModal(mode = 'canvas') {
       <div class="form-row">
         <label>${t('pubTagLabel')}</label>
         <select id="pubCat">
+          <option value="Kids">Kids</option>
           <option value="Mandala">Mandala</option>
           <option value="Holidays">Holidays</option>
-          <option value="Kids">Kids</option>
           <option value="Adult">Adult</option>
         </select>
       </div>
@@ -2469,7 +2566,6 @@ function openPublishArtworkModal(mode = 'canvas') {
         }
       });
 
-      // Consume the free upload quota for non-paid members
       if (!paid) {
         u.galleryUploadCount = (u.galleryUploadCount || 0) + 1;
         saveUsers();
@@ -2478,7 +2574,7 @@ function openPublishArtworkModal(mode = 'canvas') {
       closeModal();
       state.category = 'gallery';
       renderCategoriesAndGallery();
-      showToast(paid ? '🎉 Published to Member Gallery!' : '🎉 Your free doodle has been published to the Member Gallery!');
+      showToast(`🎉 已自動命名「${title}」並發布至畫廊！`);
     };
 
     finalize(previewUrl);
@@ -2699,7 +2795,7 @@ function openMemberModal() {
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
       <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--bg)">
         <h3 style="margin:0 0 10px;font-size:15px">📋 Membership Status</h3>
-        <p style="margin:4px 0"><strong>Email:</strong> ${escapeHtml(displayAccountEmail(u.email))}</p>
+        <p style="margin:4px 0"><strong>Account:</strong> ${escapeHtml(displayAccountEmail(u.email))}</p>
         <p style="margin:4px 0"><strong>Member Role:</strong> ${paid ? '👑 Paid Member (Download & Share Unlocked)' : '🆓 Free Trial Account'}</p>
         <p style="margin:4px 0"><strong>Plan Tier:</strong> ${u.plan === 'annual' ? '👑 Annual VIP ($99.99/yr)' : u.plan === 'monthly' ? '⭐ Monthly Member ($3.99/mo)' : paid ? '📦 Credit Pack Member' : 'Free Trial'}</p>
         <p style="margin:4px 0"><strong>Free Trial Status:</strong> ${u.freeTrialUsed ? 'Used (0/1)' : '🎁 Available (1/1)'}</p>
@@ -2713,7 +2809,6 @@ function openMemberModal() {
         <div class="social-grid">
           <button class="social-btn google" data-social="Google">G &nbsp;Google</button>
         </div>
-        <button class="sec" id="btnSocialSignOut" style="width:100%;margin:0 0 8px">↪ Sign Out</button>
         <div style="text-align:center;font-size:11px;color:var(--muted);margin:8px 0">— OR Sign In with Email & Password —</div>
         <div class="form-row">
           <label>Email Address</label>
@@ -2746,8 +2841,6 @@ function openMemberModal() {
   document.getElementById('modalBox').querySelectorAll('[data-social]').forEach(btn => {
     btn.onclick = () => openSocialAuthorizeDialog(btn.dataset.social);
   });
-  const signOutBtn = document.getElementById('btnSocialSignOut');
-  if (signOutBtn) signOutBtn.onclick = signOutDoodleFun;
 
   document.getElementById('btnAuthSubmit').onclick = () => {
     const email = document.getElementById('authEmail').value.trim().toLowerCase();
@@ -2789,11 +2882,7 @@ function openMemberModal() {
 
 function openSocialAuthorizeDialog(provider) {
   if (provider === 'Google') { startSupabaseSocialLogin('google'); return; }
-  if (provider === 'Facebook') { startSupabaseSocialLogin('facebook'); return; }
-  if (provider === 'Instagram') { startEdgeSocialLogin('instagram-oauth', 'Instagram'); return; }
-  if (provider === 'TikTok') { startEdgeSocialLogin('tiktok-oauth', 'TikTok'); return; }
 }
-
 
 // Admin Backend Modal (Custom Admin Account + SHA-256 Password)
 function openAdminModal() {
@@ -2889,6 +2978,7 @@ function openAdminModal() {
   const allUsers = Object.values(usersDB);
   const totalRevenue = ordersDB.reduce((sum, o) => sum + Number(o.amount || 0), 0);
   const vStats = getVisitorStatsSummary();
+  const previewRandomTitle = generateRandomArtTitle(currentLang);
 
   openModal(`
     <div class="modal-header">
@@ -2964,16 +3054,19 @@ function openAdminModal() {
     </div>
 
     <div style="border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px">
-      <h3 style="margin:0 0 10px;font-size:15px">🖼️ Upload New Coloring Page (SVG / PNG / JPG Line Art)</h3>
+      <h3 style="margin:0 0 10px;font-size:15px">🖼️ Upload New Coloring Page (Auto Random Title)</h3>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <div class="form-row"><label>Artwork Title</label><input id="admTitle" placeholder="e.g. Cute Unicorn"></div>
         <div class="form-row">
-          <label>Category / Theme (choose any section)</label>
+          <label>Auto-Generated Title</label>
+          <input id="admTitlePreview" value="${escapeHtml(previewRandomTitle)}" readonly style="background:var(--surface-2);cursor:default">
+        </div>
+        <div class="form-row">
+          <label>Category / Theme</label>
           <select id="admCat">
-            <option value="kids">Kids / 兒童</option>
-            <option value="adult">Adult / 成人</option>
+            <option value="kids">Kids / 兒童區</option>
+            <option value="adult">Adult / 成人舒壓</option>
             <option value="mandala">Mandala / 曼陀羅</option>
-            <option value="holidays">Holidays / 節慶</option>
+            <option value="holidays">Holidays / 節慶主題</option>
           </select>
         </div>
       </div>
@@ -2981,7 +3074,7 @@ function openAdminModal() {
         <label>Select Line Art File</label>
         <input type="file" id="admFile" accept=".svg,.png,.jpg,.jpeg,image/*">
       </div>
-      <button class="pri" id="btnAdmUpload">➕ Publish to Gallery</button>
+      <button class="pri" id="btnAdmUpload">➕ Publish to Gallery (Random Title)</button>
 
       <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:12px">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -2992,12 +3085,13 @@ function openAdminModal() {
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px;max-height:280px;overflow:auto">
           ${getAllArtworks().map(a => {
             const previewSrc = a.dataUrl || (typeof a.svg === 'function' ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(a.svg()) : '');
+            const normCats = normalizeCategoriesToKids(a.cats);
             return `
             <div style="display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:7px">
               <img src="${previewSrc}" alt="${escapeHtml(a.title || 'Coloring page')}" loading="lazy" style="width:58px;height:58px;flex:0 0 58px;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:6px">
               <div style="min-width:0;flex:1">
                 <div style="font-size:11px;font-weight:700;overflow-wrap:anywhere">${escapeHtml(a.title || a.en || a.zh || a.id)}</div>
-                <div style="font-size:10px;color:var(--muted)">${escapeHtml((a.cats || []).join(', '))} · ${a.id.startsWith('custom_') ? 'Uploaded' : 'Built-in'}</div>
+                <div style="font-size:10px;color:var(--muted)">${escapeHtml(normCats.join(', '))} · ${a.id.startsWith('custom_') ? 'Uploaded' : 'Built-in'}</div>
                 ${a.fileName ? `<div style="font-size:9px;color:var(--muted);overflow-wrap:anywhere">檔案：${escapeHtml(a.fileName)}</div>` : ''}
               </div>
               <div style="display:flex;flex-direction:column;gap:4px;flex:0 0 auto">
@@ -3115,8 +3209,9 @@ function openAdminModal() {
   document.getElementById('btnAdmUpload').onclick = () => {
     const file = document.getElementById('admFile').files[0];
     if (!file) { showToast('Please select a line art image file first!'); return; }
-    const title = document.getElementById('admTitle').value.trim() || file.name.replace(/\.[^.]+$/, '');
-    const cat = document.getElementById('admCat').value;
+    const title = generateRandomArtTitle(currentLang);
+    const rawCat = document.getElementById('admCat').value;
+    const cat = (rawCat === 'animals' || rawCat === 'nature') ? 'kids' : rawCat;
 
     const reader = new FileReader();
     reader.onload = ev => {
@@ -3137,7 +3232,7 @@ function openAdminModal() {
       renderCategoriesAndGallery();
       loadArtwork(newArt);
       openAdminModal();
-      showToast('✅ New coloring page published!');
+      showToast(`✅ 已自動命名「${title}」並發布至圖庫！`);
     };
     reader.readAsDataURL(file);
   };
@@ -3278,7 +3373,7 @@ document.getElementById('langSelect').onchange = e => {
   updateLockOverlay();
   if (state.currentArt) {
     const catLabelsMap = t('cats');
-    document.getElementById('currentArtTag').textContent = normalizeCats(state.currentArt.cats).map(c => catLabelsMap[c] || c).join(' / ');
+    document.getElementById('currentArtTag').textContent = normalizeCategoriesToKids(state.currentArt.cats).map(c => catLabelsMap[c] || c).join(' / ');
   }
 };
 
@@ -3353,12 +3448,6 @@ window.addEventListener('keydown', e => {
 });
 
 // Boot Application
-(async () => {
-  try {
-    const { data: { session } } = await doodlefunSupabase.auth.getSession();
-    if (session?.user) await syncSupabaseUserToLocal(session.user);
-  } catch (e) { console.error('Supabase session restore failed:', e); }
-})();
 applyAdminStealthVisibility();
 handleAuthReturnErrors();
 if (location.hash === '#admin') setTimeout(openAdminModal, 200);
