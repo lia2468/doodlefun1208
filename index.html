@@ -1577,7 +1577,12 @@ async function loadRemoteArtworks() {
           ? { ...base, dataUrl: r.svg }
           : { ...base, svg: () => r.svg };
       });
-    if (remoteArtworks.length) renderCategoriesAndGallery();
+    if (remoteArtworks.length) {
+      renderCategoriesAndGallery();
+      if (!state.currentArt || !isArtUnlocked(state.currentArt.id)) {
+        loadArtwork(remoteArtworks[0]);
+      }
+    }
     // Migrate admin-uploaded gallery images that only exist in this
     // browser's localStorage, so guests on other devices can see them.
     const remoteIds = new Set(remoteArtworks.map(a => a.id));
@@ -1704,7 +1709,11 @@ async function loadRemoteShowcase() {
   } catch (e) { /* offline / table not created yet: keep local gallery */ }
 }
 
+function isRemoteFreeArt(artId) {
+  return remoteArtworks.some(a => a.id === artId);
+}
 function isArtUnlocked(artId) {
+  if (isRemoteFreeArt(artId)) return true;
   const u = getCurrentUser();
   if (!u) return publicFreeArtIds.includes(artId);
   if (publicFreeArtIds.includes(artId)) return true;
@@ -1804,7 +1813,7 @@ function renderCategoriesAndGallery() {
     const unlocked = isArtUnlocked(art.id);
     const isCurrent = state.currentArt && state.currentArt.id === art.id;
     let badgeHtml = '';
-    if (publicFreeArtIds.includes(art.id)) {
+    if (publicFreeArtIds.includes(art.id) || isRemoteFreeArt(art.id)) {
       badgeHtml = `<span class="lock-badge free">🌟 免費開放</span>`;
     } else if (unlocked) {
       badgeHtml = `<span class="lock-badge unlocked">${t('unlocked')}</span>`;
@@ -1988,7 +1997,7 @@ function updateLockOverlay() {
 
   if (unlocked) {
     overlay.classList.remove('show');
-    accessBadge.textContent = publicFreeArtIds.includes(art.id) ? '🌟 免費開放' : t('unlocked');
+    accessBadge.textContent = (publicFreeArtIds.includes(art.id) || isRemoteFreeArt(art.id)) ? '🌟 免費開放' : t('unlocked');
     accessBadge.className = 'lock-badge free';
   } else {
     overlay.classList.add('show');
