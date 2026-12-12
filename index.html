@@ -790,6 +790,9 @@ function generateRandomArtTitle(lang = currentLang) {
 
 function normalizeCategoriesToKids(cats) {
   const list = Array.isArray(cats) ? cats.slice() : ['kids'];
+  // Festival art (snowmen, Christmas, etc.) belongs in Holidays only,
+  // not Kids/Adult. Mandala festival pieces keep Mandala too.
+  if (list.includes('holidays')) return list.includes('mandala') ? ['mandala', 'holidays'] : ['holidays'];
   const hadRemovedCat = list.some(c => c === 'animals' || c === 'nature');
   const filtered = list.filter(c => c !== 'animals' && c !== 'nature');
   if (hadRemovedCat && !filtered.includes('kids')) {
@@ -1563,6 +1566,8 @@ function normalizeCats(cats) {
   // Animals/Nature sections removed: animals live in Kids, nature keeps its other cats.
   const out = [...new Set((cats || []).filter(c => c !== 'nature')
     .map(c => c === 'animals' ? 'kids' : c))];
+  // Festival art (snowmen, Christmas, etc.) belongs in Holidays only.
+  if (out.includes('holidays')) return out.includes('mandala') ? ['mandala', 'holidays'] : ['holidays'];
   return out.length ? out : ['kids'];
 }
 function getAllArtworks() {
