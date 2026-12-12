@@ -1,0 +1,3412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>doodlefun1208｜Free Online Coloring Pages & Printable Studio</title>
+<meta name="description" content="doodlefun1208 Online Coloring & Printing Studio: Kids & Adult coloring pages including Mandalas, Animals, Holidays, and Nature themes. Auto-fill, special brushes, auto-save, PNG download & print.">
+<meta name="keywords" content="doodlefun1208, Online Coloring Pages, Free Coloring Pages, Mandala Coloring, Kids Coloring, Adult Coloring, Printable Coloring Pages">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fdfaf5;
+  --surface: #ffffff;
+  --surface-2: #f5efe6;
+  --fg: #24201c;
+  --muted: #6e655c;
+  --primary: #ea580c;
+  --primary-hover: #c2410c;
+  --primary-soft: #ffedd5;
+  --accent: #0d9488;
+  --border: #e6ddd0;
+  --shadow: 0 4px 16px rgba(36, 32, 28, 0.08);
+  --radius: 14px;
+}
+:root[data-theme="dark"] {
+  --bg: #181614;
+  --surface: #23201d;
+  --surface-2: #2e2a26;
+  --fg: #f4eee6;
+  --muted: #a69c90;
+  --primary: #f97316;
+  --primary-hover: #fb923c;
+  --primary-soft: rgba(249, 115, 22, 0.16);
+  --accent: #2dd4bf;
+  --border: #3a342e;
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+  font-size: 14px; line-height: 1.5;
+  overflow-x: hidden;
+}
+button, input, select {
+  font-family: inherit; font-size: 13px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--fg);
+  padding: 7px 12px; cursor: pointer;
+  transition: all 0.15s ease;
+}
+button:hover, select:hover { border-color: var(--primary); }
+button.active, button.pri {
+  background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600;
+}
+button.pri:hover { background: var(--primary-hover); }
+button.sec { background: var(--surface-2); border-color: transparent; font-weight: 500; }
+button.teal { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Header */
+header {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -0.4px;
+}
+.brand-badge {
+  background: linear-gradient(135deg, #f97316, #ec4899);
+  color: #fff; width: 34px; height: 34px; border-radius: 10px;
+  display: grid; place-items: center; font-size: 18px; box-shadow: 0 2px 8px rgba(234,88,12,0.3);
+}
+.nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.credit-pill {
+  background: var(--primary-soft); color: var(--primary);
+  padding: 5px 11px; border-radius: 999px; font-weight: 700; font-size: 12px;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.lang-select {
+  font-weight: 600;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+}
+
+/* Status Banner */
+.status-banner {
+  background: var(--surface-2); border-bottom: 1px solid var(--border);
+  padding: 8px 16px; font-size: 13px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+
+/* Category Filter & Gallery */
+.gallery-section { padding: 12px 16px 6px; max-width: 1440px; margin: 0 auto; }
+.cat-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.cat-tab {
+  border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 13px;
+  background: var(--surface); border: 1px solid var(--border);
+}
+.cat-tab.active { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+.gallery-strip {
+  display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px;
+  scrollbar-width: thin;
+}
+.art-card {
+  flex: 0 0 124px; background: var(--surface); border: 2px solid var(--border);
+  border-radius: 12px; padding: 8px; text-align: center; cursor: pointer;
+  position: relative; transition: transform 0.15s, border-color 0.15s;
+}
+.art-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+.art-card.active { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+.art-card img {
+  width: 100%; height: 96px; object-fit: contain; background: #fff;
+  border-radius: 8px; border: 1px solid #eee; display: block;
+}
+.art-title { font-weight: 700; font-size: 12px; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.art-meta { font-size: 11px; color: var(--muted); }
+.lock-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: rgba(24,22,20,0.82); color: #fff;
+  font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+}
+.lock-badge.free { background: #16a34a; }
+.lock-badge.unlocked { background: #0284c7; }
+
+/* Permanently Fixed Left-Side Workspace */
+.workspace {
+  max-width: 1440px; margin: 0 auto; padding: 6px 16px 24px;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  align-items: start;
+  gap: 14px;
+}
+@media (max-width: 559px) {
+  .workspace {
+    grid-template-columns: 195px 1fr;
+    padding: 6px 8px 20px;
+    gap: 8px;
+  }
+}
+
+/* Left Tool Panel */
+.panel {
+  position: sticky;
+  top: 64px;
+  max-height: calc(100vh - 76px);
+  overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow);
+  scrollbar-width: thin;
+}
+.panel-group { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.panel-group:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.panel-label {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+  color: var(--muted); margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center;
+}
+.tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.tool-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; padding: 8px 4px; font-size: 12px; font-weight: 600;
+}
+.tool-btn span.ico { font-size: 17px; }
+
+.brush-effects { display: flex; flex-wrap: wrap; gap: 5px; }
+.fx-btn { font-size: 11px; padding: 5px 8px; border-radius: 8px; }
+
+.palette-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+@media (max-width: 559px) {
+  .palette-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.swatch {
+  aspect-ratio: 1; border-radius: 50%; border: 2px solid rgba(0,0,0,0.12);
+  cursor: pointer; transition: transform 0.12s;
+}
+.swatch:hover { transform: scale(1.12); }
+.swatch.active { outline: 3px solid var(--primary); outline-offset: 2px; transform: scale(1.08); }
+
+.action-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; }
+.paid-pill {
+  display: inline-block;
+  background: rgba(255,255,255,0.22);
+  border: 1px solid rgba(255,255,255,0.4);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+button.sec .paid-pill {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: transparent;
+}
+
+/* Right Canvas Stage */
+.canvas-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 10px;
+  min-width: 0;
+}
+.canvas-topbar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+}
+.stage-viewport {
+  width: 100%; height: min(72vh, 720px);
+  background: repeating-conic-gradient(#f3efe9 0% 25%, #ffffff 0% 50%) 50% / 20px 20px;
+  border: 1px solid var(--border); border-radius: 10px;
+  overflow: auto; display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+:root[data-theme="dark"] .stage-viewport {
+  background: repeating-conic-gradient(#262320 0% 25%, #1e1b18 0% 50%) 50% / 20px 20px;
+}
+.canvas-wrapper {
+  position: relative; background: #ffffff;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  line-height: 0; flex-shrink: 0;
+}
+canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+#lineCanvas { position: absolute; inset: 0; pointer-events: none; }
+
+/* Lock Overlay on Canvas */
+.canvas-lock-overlay {
+  position: absolute; inset: 0;
+  background: rgba(24, 22, 20, 0.72); backdrop-filter: blur(4px);
+  display: none; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; color: #fff; padding: 24px; z-index: 10;
+}
+.canvas-lock-overlay.show { display: flex; }
+.canvas-lock-overlay h3 { margin: 0 0 8px; font-size: 20px; }
+.canvas-lock-overlay p { margin: 0 0 16px; max-width: 380px; color: #e5e0d8; font-size: 14px; }
+
+/* Member Community Gallery */
+.member-gallery-section {
+  max-width: 1440px; margin: 0 auto; padding: 6px 16px 28px;
+  display: none;
+}
+.member-gallery-section.show { display: block; }
+.mg-banner {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  margin-bottom: 14px;
+}
+.mg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+.mg-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
+  display: flex; flex-direction: column;
+}
+.mg-card img {
+  width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff;
+  border-bottom: 1px solid var(--border); display: block;
+}
+.mg-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.mg-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--border);
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  display: none; align-items: center; justify-content: center;
+  z-index: 50; padding: 14px;
+}
+.modal-backdrop.show { display: flex; }
+.modal-box {
+  background: var(--surface); color: var(--fg);
+  border: 1px solid var(--border); border-radius: 16px;
+  width: 100%; max-width: 800px; max-height: 90vh; overflow-y: auto;
+  padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+}
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px;
+}
+.modal-header h2 { margin: 0; font-size: 19px; }
+
+/* Pricing Cards */
+.pricing-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+  margin-bottom: 16px;
+}
+.plan-card {
+  border: 2px solid var(--border); border-radius: 14px; padding: 14px;
+  background: var(--bg); display: flex; flex-direction: column; justify-content: space-between;
+}
+.plan-card.highlight { border-color: var(--primary); background: var(--primary-soft); }
+.plan-price { font-size: 24px; font-weight: 800; color: var(--primary); margin: 6px 0; }
+.tier-table {
+  width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 13px;
+}
+.tier-table th, .tier-table td {
+  border: 1px solid var(--border); padding: 8px 10px; text-align: left;
+}
+.tier-table th { background: var(--surface-2); }
+
+/* Form Inputs */
+.form-row { margin-bottom: 10px; }
+.form-row label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: var(--muted); }
+.form-row input, .form-row select { width: 100%; padding: 9px 11px; }
+
+/* Social Sign-In & Apple Pay Buttons */
+.social-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+.social-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 10px; font-weight: 600; font-size: 12px; border-radius: 10px;
+}
+.social-btn.google { background: #ffffff; color: #1f2937; border: 1px solid #d1d5db; }
+.social-btn.x { background: #0f1419; color: #ffffff; border: 1px solid #0f1419; }
+.social-btn.ig { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #ffffff; border: none; }
+.social-btn.tiktok { background: #111111; color: #ffffff; border: 1px solid #25f4ee; }
+.social-btn.facebook { background: #1877f2; color: #ffffff; border: 1px solid #1877f2; }
+.login-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.login-btn { width: 100%; padding: 12px 14px; font-size: 14px; margin-bottom: 8px; }
+.qr-box { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: var(--bg); text-align: center; }
+.qr-box img { width: 200px; height: 200px; background: #fff; padding: 8px; border-radius: 10px; }
+.qr-caption { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+.apple-pay-btn {
+  background: #000000 !important; color: #ffffff !important; border: 1px solid #000000 !important;
+  font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+}
+.apple-pay-btn:hover { background: #1f2937 !important; }
+
+/* Toast Notification */
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: #181614; color: #fff; padding: 10px 18px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; z-index: 90;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3); opacity: 0; pointer-events: none;
+  transition: opacity 0.2s;
+}
+.toast.show { opacity: 1; }
+
+footer {
+  text-align: center; padding: 20px 16px; font-size: 12px; color: var(--muted);
+  border-top: 1px solid var(--border); margin-top: 20px;
+}
+
+/* Print Styles */
+@media print {
+  body * { visibility: hidden !important; }
+  #printArea, #printArea * { visibility: visible !important; }
+  #printArea {
+    position: fixed; inset: 0; display: flex !important;
+    align-items: center; justify-content: center; background: #fff;
+  }
+  #printArea img { max-width: 95vw; max-height: 95vh; object-fit: contain; }
+}
+#printArea { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-badge">🎨</div>
+    <div>
+      <div>doodlefun1208</div>
+      <div style="font-size:11px;font-weight:500;color:var(--muted)" id="subTag">Online Coloring & Printable Studio</div>
+    </div>
+  </div>
+  <div class="nav-actions">
+    <span class="credit-pill" id="creditBadge">🎁 Free Trial: 1 Page</span>
+    <button class="sec" id="btnShowcaseNav">🌟 Member Gallery</button>
+    <button class="pri" id="btnPricing">💎 Plans & Pricing</button>
+    <button class="teal" id="btnLogin">🔐 登入</button>
+    <button id="btnMember">👤 Member Center</button>
+    <button class="sec" id="btnAdmin">⚙️ Admin Backend</button>
+    <select id="langSelect" class="lang-select" aria-label="Language">
+      <option value="en">🌐 English</option>
+      <option value="zh-TW">🌐 繁體中文</option>
+      <option value="es">🌐 Español</option>
+      <option value="ja">🌐 日本語</option>
+      <option value="ko">🌐 한국어</option>
+    </select>
+    <button class="sec" id="btnTheme" title="Toggle Dark/Light Theme">🌓</button>
+  </div>
+</header>
+
+<div class="status-banner">
+  <div id="statusText">Welcome to doodlefun1208! Every account includes <strong>1 Free Trial</strong> coloring page + <strong>1 free Gallery upload</strong> of your own doodle. Paid members get unlimited publishing & High-Res PNG download!</div>
+  <div style="display:flex;gap:6px;align-items:center">
+    <span id="autosaveStatus" style="font-size:12px;color:var(--accent);font-weight:600">● Auto-Save Ready</span>
+  </div>
+</div>
+
+<!-- Category Filter & Art Gallery -->
+<section class="gallery-section">
+  <div class="cat-tabs" id="catTabs"></div>
+  <div class="gallery-strip" id="galleryStrip"></div>
+</section>
+
+<!-- Main Coloring Workspace (Permanently Fixed Left Toolbar + Right Canvas Stage) -->
+<main class="workspace" id="mainWorkspace">
+  <!-- Permanently Left-Anchored Tools -->
+  <aside class="panel">
+    <div class="panel-group">
+      <div class="panel-label"><span id="lblTools">01-07 Coloring Tools</span></div>
+      <div class="tool-grid" id="toolGrid"></div>
+    </div>
+
+    <div class="panel-group" id="fxGroup">
+      <div class="panel-label"><span id="lblFx">✨ Special Brush Effects</span></div>
+      <div class="brush-effects" id="fxGrid"></div>
+    </div>
+
+    <div class="panel-group">
+      <div class="panel-label">
+        <span id="lblSize">Brush Size</span>
+        <span id="sizeVal">14 px</span>
+      </div>
+      <input type="range" id="sizeRange" min="2" max="64" value="14" style="width:100%">
+    </div>
+
+    <div class="panel-group">
+      <div class="panel-label">
+        <span id="lblPalette">01 Color Palette & Picker</span>
+        <input type="color" id="colorPicker" value="#ea580c" style="width:32px;height:24px;padding:0;border:none">
+      </div>
+      <div class="palette-grid" id="paletteGrid"></div>
+    </div>
+
+    <div class="panel-group">
+      <div class="panel-label"><span id="lblActions">03-06 History & Export</span></div>
+      <div class="action-row">
+        <button id="btnUndo">↩️ Undo</button>
+        <button id="btnRedo">↪️ Redo</button>
+        <button id="btnZoomIn">🔍+ Zoom In</button>
+        <button id="btnZoomOut">🔍- Zoom Out</button>
+        <button id="btnZoomReset">100% Reset</button>
+        <button id="btnClear">🗑️ Clear</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px">
+        <button class="pri" id="btnDownload">⬇️ 05 Download High-Res PNG</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          <button class="teal" id="btnPrintColored">🖨️ Print Colored</button>
+          <button class="sec" id="btnPrintBlank">📄 Print Line Art</button>
+        </div>
+        <button class="sec" id="btnShare">🌟 Publish & Share Artwork</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Canvas Stage -->
+  <section class="canvas-card">
+    <div class="canvas-topbar">
+      <div>
+        <strong id="currentArtTitle" style="font-size:16px">Mandala: Lotus Sanctuary</strong>
+        <span id="currentArtTag" style="font-size:12px;color:var(--muted);margin-left:8px">Adult / Mandala</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)">
+        <span id="zoomLabel">Zoom: 100%</span>
+        <span id="artAccessBadge" class="lock-badge free" style="position:static">Unlocked</span>
+      </div>
+    </div>
+
+    <div class="stage-viewport" id="stageViewport">
+      <div class="canvas-wrapper" id="canvasWrapper" style="width:640px;height:640px">
+        <canvas id="paintCanvas" width="1000" height="1000"></canvas>
+        <canvas id="lineCanvas" width="1000" height="1000"></canvas>
+      </div>
+
+      <div class="canvas-lock-overlay" id="lockOverlay">
+        <div style="font-size:40px;margin-bottom:8px">🔒</div>
+        <h3 id="lockTitle">Unlock This Coloring Page</h3>
+        <p id="lockDesc">Every account includes 1 Free Trial page unlock, or subscribe / purchase a page pack to unlock all themes immediately!</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
+          <button class="teal" id="btnUseFreeTrial">🎁 Unlock with Free Trial (1 Left)</button>
+          <button class="pri" id="btnUnlockPaid">💎 Subscribe / Buy Credits</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Paid Members Community Gallery Showcase -->
+<section class="member-gallery-section" id="memberGallerySection">
+  <div class="mg-banner">
+    <div>
+      <h2 style="margin:0 0 4px;font-size:18px" id="mgHeading">🌟 Member Art Showcase</h2>
+      <div style="font-size:13px;color:var(--muted)" id="mgSubheading">Browse finished masterpieces shared by the community. Free members can upload 1 personal doodle; Paid members enjoy unlimited publishing!</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <button class="pri" id="btnMgPublishCanvas">🎨 Publish Colored Canvas</button>
+      <button class="teal" id="btnMgUploadArt">📤 Upload Finished Image</button>
+    </div>
+  </div>
+  <div class="mg-grid" id="memberGalleryGrid"></div>
+</section>
+
+<footer>
+  <div><strong>doodlefun1208</strong> — Online Coloring & Printable Studio for Kids & Adults (Mandala, Animals, Holidays & Nature)</div>
+  <div style="margin-top:4px">Works on Mobile, Tablet & Desktop｜Secure Apple Pay & Credit Card (Stripe) Payments｜© 2026 doodlefun1208</div>
+</footer>
+
+<!-- Hidden Print Container -->
+<div id="printArea"><img id="printImg" alt="Print Coloring Page"></div>
+
+<!-- Universal Modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ============================================================================
+// Supabase Authentication: Google + Facebook (Supabase built-in providers),
+// TikTok + Instagram (Edge Functions), QR code login (phone scan / TikTok app scan)
+// ============================================================================
+const DOODLEFUN_SUPABASE_URL = 'https://eeooegjjujqdjswkrmmx.supabase.co';
+const DOODLEFUN_SUPABASE_ANON_KEY = 'sb_publishable_jeF_hyE5QnFMjfQhdukC3Q_nSh4lGLp';
+const doodlefunSupabase = window.supabase.createClient(DOODLEFUN_SUPABASE_URL, DOODLEFUN_SUPABASE_ANON_KEY);
+window.doodlefunSupabase = doodlefunSupabase;
+
+async function syncSupabaseUserToLocal(user) {
+  if (!user) return;
+  const meta = user.user_metadata || {};
+  const provider = meta.provider || user.app_metadata?.provider || user.identities?.[0]?.provider || 'social';
+  const displayName = meta.full_name || meta.name || meta.display_name || (meta.username ? '@' + meta.username : '') || meta.user_name || '';
+  const avatarUrl = meta.avatar_url || meta.picture || '';
+  const accountEmail = (user.email || `${provider}_${user.id}@social.doodlefun1208.com`).toLowerCase();
+  if (!usersDB[accountEmail]) {
+    usersDB[accountEmail] = { email: accountEmail, password: '', authProvider: provider, authUserId: user.id, displayName, avatarUrl, plan: 'free', isPaidMember: false, freeTrialUsed: false, credits: 0, unlockedIds: [], galleryUploadCount: 0, createdAt: Date.now() };
+  } else {
+    usersDB[accountEmail].authProvider = provider;
+    usersDB[accountEmail].authUserId = user.id;
+    if (displayName) usersDB[accountEmail].displayName = displayName;
+    if (avatarUrl) usersDB[accountEmail].avatarUrl = avatarUrl;
+    if (typeof usersDB[accountEmail].galleryUploadCount !== 'number') usersDB[accountEmail].galleryUploadCount = 0;
+  }
+  currentEmail = accountEmail;
+  saveUsers();
+  localStorage.setItem(STORAGE_KEYS.CURRENT_EMAIL, currentEmail);
+  if (typeof closeModal === 'function') closeModal();
+  if (typeof showToast === 'function') showToast('✅ 登入成功，歡迎 ' + (displayName || accountEmail));
+  if (typeof renderHeaderAndBadges === 'function') {
+    renderHeaderAndBadges();
+    renderCategoriesAndGallery();
+    renderToolsAndPalette();
+    if (state.currentArt) loadArtwork(state.currentArt);
+  }
+}
+
+let dfProviderSettingsCache = null;
+async function isSupabaseProviderEnabled(provider) {
+  try {
+    if (!dfProviderSettingsCache) {
+      const res = await fetch(DOODLEFUN_SUPABASE_URL + '/auth/v1/settings', {
+        headers: { apikey: DOODLEFUN_SUPABASE_ANON_KEY }
+      });
+      dfProviderSettingsCache = await res.json();
+    }
+    return !!(dfProviderSettingsCache.external && dfProviderSettingsCache.external[provider]);
+  } catch (e) { return true; } // if the check itself fails, let Supabase answer
+}
+
+async function startSupabaseSocialLogin(provider) {
+  const label = provider === 'facebook' ? 'Facebook' : 'Google';
+  if (!(await isSupabaseProviderEnabled(provider))) {
+    openModal(`
+      <div class="modal-header"><h2>🔐 ${label} 登入尚未啟用</h2><button data-close-modal>✕</button></div>
+      <p>網站的 ${label} 登入按鈕已經做好，但 Supabase 後台還沒有啟用 ${label} 登入，所以現在按了還不能登入。</p>
+      <p style="font-size:13px;color:var(--muted)">站長設定：Supabase Dashboard → Authentication → Sign In / Providers → ${label} → 開啟並填入 App ID / Secret。完整步驟見「設定說明-4平台登入與QRcode.md」。</p>
+    `);
+    return;
+  }
+  const options = { redirectTo: window.location.origin + window.location.pathname };
+  if (provider === 'facebook') options.scopes = 'email,public_profile';
+  const { error } = await doodlefunSupabase.auth.signInWithOAuth({ provider, options });
+  if (error) { console.error('Supabase OAuth error:', error); showToast(`登入失敗：${error.message}`); }
+}
+
+// TikTok / Instagram go through Supabase Edge Functions (they are not
+// built-in Supabase providers). Precheck health so users never land on a 404.
+function edgeFunctionUrl(name) {
+  return DOODLEFUN_SUPABASE_URL + '/functions/v1/' + name;
+}
+async function startEdgeSocialLogin(name, label) {
+  let health = null;
+  try {
+    const res = await fetch(edgeFunctionUrl(name) + '?action=health', {
+      headers: { apikey: DOODLEFUN_SUPABASE_ANON_KEY, Authorization: 'Bearer ' + DOODLEFUN_SUPABASE_ANON_KEY }
+    });
+    if (res.ok) health = await res.json();
+  } catch (e) { /* handled below */ }
+  if (!health || !health.configured) {
+    openModal(`
+      <div class="modal-header"><h2>🔐 ${label} 登入尚未啟用</h2><button data-close-modal>✕</button></div>
+      <p>網站的 ${label} 登入按鈕已經做好，但後端（Supabase Edge Function「${name}」）還沒有部署或還沒填入 ${label} 開發者金鑰，所以現在按了還不能登入。</p>
+      <p style="font-size:13px;color:var(--muted)">站長設定步驟見「設定說明-4平台登入與QRcode.md」。金鑰只填在 Supabase / ${label} 開發者後台，不要寫進網頁、也不要傳給別人。</p>
+    `);
+    return;
+  }
+  const returnTo = window.location.origin + window.location.pathname;
+  window.location.assign(edgeFunctionUrl(name) + '?action=start&return_to=' + encodeURIComponent(returnTo));
+}
+
+function handleAuthReturnErrors() {
+  try {
+    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    const query = new URLSearchParams(window.location.search);
+    const msg = hash.get('login_error') || hash.get('error_description') || query.get('error_description');
+    if (msg) {
+      showToast('⚠️ ' + decodeURIComponent(msg.replace(/\+/g, ' ')));
+      history.replaceState(null, '', window.location.pathname);
+    }
+  } catch (e) { /* ignore */ }
+}
+
+async function signOutDoodleFun() {
+  const { error } = await doodlefunSupabase.auth.signOut();
+  if (error) { showToast(`登出失敗：${error.message}`); return; }
+  currentEmail = PRIVATE_GUEST_EMAIL;
+  localStorage.setItem(STORAGE_KEYS.CURRENT_EMAIL, currentEmail);
+  closeModal();
+  renderHeaderAndBadges();
+  renderCategoriesAndGallery();
+  renderToolsAndPalette();
+  showToast('已登出');
+}
+
+function dfLoginPageUrl() {
+  if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+    return window.location.origin + window.location.pathname + '#login';
+  }
+  return 'https://doodlefun1208.netlify.app/#login';
+}
+
+function openLoginModal() {
+  openModal(`
+    <div class="modal-header">
+      <h2>🔐 登入 doodlefun1208</h2>
+      <button data-close-modal>✕</button>
+    </div>
+    <div class="login-grid">
+      <div>
+        <button class="social-btn google login-btn" data-login="Google">G &nbsp;使用 Google 帳號登入</button>
+        <button class="social-btn facebook login-btn" data-login="Facebook">f &nbsp;使用 Facebook 帳號登入</button>
+        <button class="social-btn ig login-btn" data-login="Instagram">📸 &nbsp;使用 Instagram 帳號登入</button>
+        <button class="social-btn tiktok login-btn" data-login="TikTok">🎵 &nbsp;使用 TikTok 帳號登入</button>
+        <button class="sec login-btn" id="btnLoginEmail">✉️ &nbsp;使用 Email / 密碼登入</button>
+        <div style="font-size:11px;color:var(--muted);line-height:1.7">
+          第一次登入會自動建立免費會員（1 張免費試用頁 + 1 次作品上傳）。<br>
+          ※ Instagram 登入依 Meta 規定，只限專業帳號（商業／創作者帳號），一般個人帳號無法授權。
+        </div>
+      </div>
+      <div class="qr-box">
+        <h3 style="margin:0 0 10px;font-size:15px">📱 QR Code 掃碼登入</h3>
+        <div id="dfLoginQr"><div class="qr-caption">QR Code 產生中…</div></div>
+        <div class="qr-caption">用手機掃描上方 QR Code，<br>在手機上選 Google / Facebook / IG / TikTok 登入。</div>
+        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0">
+        <button class="social-btn tiktok login-btn" id="btnTiktokQr">🎵 &nbsp;TikTok App 掃碼授權（電腦登入）</button>
+        <div id="dfTiktokQr"></div>
+        <div class="qr-caption" id="dfTiktokQrStatus">在電腦上按上方按鈕產生 QR Code，<br>用 TikTok App 掃描確認後，電腦會自動完成登入。</div>
+      </div>
+    </div>
+  `);
+  document.getElementById('modalBox').querySelectorAll('[data-login]').forEach(btn => {
+    btn.onclick = () => openSocialAuthorizeDialog(btn.dataset.login);
+  });
+  document.getElementById('btnLoginEmail').onclick = openMemberModal;
+
+  const qrHolder = document.getElementById('dfLoginQr');
+  if (window.QRCode && QRCode.toDataURL) {
+    QRCode.toDataURL(dfLoginPageUrl(), { width: 400, margin: 2 }, (err, url) => {
+      qrHolder.innerHTML = err
+        ? '<div class="qr-caption">QR Code 產生失敗，請直接開啟：<br>' + dfLoginPageUrl() + '</div>'
+        : '<img alt="掃碼登入 QR Code" src="' + url + '">';
+    });
+  } else {
+    qrHolder.innerHTML = '<div class="qr-caption">請用手機開啟：<br>' + dfLoginPageUrl() + '</div>';
+  }
+
+  document.getElementById('btnTiktokQr').onclick = startTiktokQrLogin;
+}
+
+let dfTiktokQrTimer = null;
+function stopTiktokQrPolling() {
+  if (dfTiktokQrTimer) { clearInterval(dfTiktokQrTimer); dfTiktokQrTimer = null; }
+}
+
+async function startTiktokQrLogin() {
+  const holder = document.getElementById('dfTiktokQr');
+  const status = document.getElementById('dfTiktokQrStatus');
+  if (!holder || !status) return;
+  stopTiktokQrPolling();
+  status.textContent = 'TikTok QR Code 產生中…';
+  let data = null;
+  try {
+    const res = await fetch(edgeFunctionUrl('tiktok-oauth') + '?action=qr', {
+      headers: { apikey: DOODLEFUN_SUPABASE_ANON_KEY, Authorization: 'Bearer ' + DOODLEFUN_SUPABASE_ANON_KEY }
+    });
+    data = await res.json().catch(() => null);
+    if (!res.ok || !data || !data.ok) throw new Error((data && data.error) || '後端尚未部署');
+  } catch (e) {
+    status.innerHTML = '⚠️ TikTok 掃碼登入尚未啟用（後端還沒部署或還沒填金鑰）。<br>站長設定步驟見「設定說明-4平台登入與QRcode.md」。';
+    return;
+  }
+  if (window.QRCode && QRCode.toDataURL) {
+    QRCode.toDataURL(data.scan_qrcode_url, { width: 400, margin: 2 }, (err, url) => {
+      holder.innerHTML = err ? '' : '<img alt="TikTok 掃碼授權 QR Code" src="' + url + '" style="margin-top:10px">';
+    });
+  }
+  status.textContent = '請用 TikTok App 掃描 QR Code 並確認授權…';
+  const startedAt = Date.now();
+  dfTiktokQrTimer = setInterval(async () => {
+    if (Date.now() - startedAt > 180000) {
+      stopTiktokQrPolling();
+      status.textContent = 'QR Code 已過期，請再按一次重新產生。';
+      return;
+    }
+    try {
+      const res = await fetch(edgeFunctionUrl('tiktok-oauth') + '?action=qr-status', {
+        method: 'POST',
+        headers: {
+          apikey: DOODLEFUN_SUPABASE_ANON_KEY,
+          Authorization: 'Bearer ' + DOODLEFUN_SUPABASE_ANON_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ token: data.token, client_ticket: data.client_ticket })
+      });
+      const out = await res.json().catch(() => null);
+      if (!out || !out.ok) return;
+      if (out.status === 'scanned') status.textContent = '已掃描，請在 TikTok App 裡按確認授權…';
+      if (out.status === 'expired' || out.status === 'utilised') {
+        stopTiktokQrPolling();
+        status.textContent = 'QR Code 已過期，請再按一次重新產生。';
+      }
+      if (out.status === 'confirmed' && out.session) {
+        stopTiktokQrPolling();
+        status.textContent = '授權成功，登入中…';
+        const { data: sess, error } = await doodlefunSupabase.auth.setSession({
+          access_token: out.session.access_token,
+          refresh_token: out.session.refresh_token
+        });
+        if (error) { status.textContent = '登入失敗：' + error.message; return; }
+        if (sess && sess.user) await syncSupabaseUserToLocal(sess.user);
+      }
+    } catch (e) { /* keep polling */ }
+  }, 2500);
+}
+
+doodlefunSupabase.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_IN' && session?.user) {
+    setTimeout(() => syncSupabaseUserToLocal(session.user), 0);
+  }
+});
+
+// ============================================================================
+// 1. MULTI-LANGUAGE DICTIONARY (English Primary Default + 4 Languages)
+// ============================================================================
+const I18N = {
+  'en': {
+    subTag: 'Online Coloring & Printable Studio',
+    showcaseNav: '🌟 Member Gallery',
+    pricingBtn: '💎 Plans & Pricing',
+    memberBtn: '👤 Member Center',
+    adminBtn: '⚙️ Admin Backend',
+    autosaveReady: '● Auto-Save Ready',
+    autosaving: '⏳ Saving progress...',
+    autosaved: '✓ Progress Auto-Saved',
+    cats: {
+      all: 'All Themes',
+      kids: 'Kids',
+      adult: 'Adult',
+      mandala: 'Mandala',
+      animals: 'Animals',
+      holidays: 'Holidays',
+      nature: 'Nature',
+      gallery: '🌟 Member Gallery'
+    },
+    tools: { fill: '01 Auto Fill', brush: '02 Free Brush', erase: '07 Eraser', pan: 'Pan Canvas' },
+    fx: { standard: 'Solid Smooth', watercolor: 'Watercolor', crayon: 'Crayon Chalk', glitter: 'Glitter Sparkle', neon: 'Neon Glow' },
+    lblTools: '01-07 Coloring Tools',
+    lblFx: '✨ Special Brush Effects',
+    lblSize: 'Brush Size',
+    lblPalette: '01 Color Palette & Picker',
+    lblActions: '03-06 History & Export',
+    undo: '↩️ Undo', redo: '↪️ Redo', zoomIn: '🔍+ Zoom In', zoomOut: '🔍- Zoom Out',
+    zoomReset: '100% Reset', clear: '🗑️ Clear',
+    download: '⬇️ 05 Download PNG', printColored: '🖨️ Print Colored', printBlank: '📄 Print Line Art',
+    share: '🌟 Publish & Share',
+    paidBadge: '👑 Paid',
+    unlocked: 'Unlocked', locked: 'Locked', freeTrialBadge: 'Free Trial',
+    lockTitle: 'Unlock This Coloring Page',
+    lockDesc: 'Every account includes 1 Free Trial page unlock, or subscribe / purchase a page pack to unlock more!',
+    useFree: '🎁 Unlock with Free Trial (1 Left)',
+    useCredit: '✨ Unlock with 1 Page Credit',
+    buyMore: '💎 Subscribe / Buy Page Packs',
+    paidOnlyDownload: '👑 High-Res PNG Download is exclusive to Paid Members! Please upgrade your plan.',
+    paidOnlyShare: '👑 You have used your 1 free gallery upload. Unlimited publishing is exclusive to Paid Members — please upgrade!',
+    mgHeading: '🌟 Member Art Showcase',
+    mgSubheading: 'Browse finished masterpieces shared by the community. Free members can upload 1 personal doodle; Paid members enjoy unlimited publishing!',
+    mgPublishCanvas: '🎨 Publish Colored Canvas',
+    mgUploadArt: '📤 Upload Finished Image',
+    pubModalTitle: '🌟 Publish & Share Artwork on Website',
+    pubCanvasTab: '🎨 Current Colored Canvas',
+    pubUploadTab: '📤 Upload Image File (PNG/JPG)',
+    pubTitleLabel: 'Artwork Title',
+    pubAuthorLabel: 'Artist Display Name',
+    pubTagLabel: 'Theme Category',
+    pubSubmitBtn: '🚀 Publish to Member Gallery Now',
+    pricingModalTitle: '💎 doodlefun1208 Membership & Pricing Plans',
+    freeTrialNotice: 'Every registered account receives <strong>1 Free Trial coloring page</strong> + <strong>1 free Gallery upload</strong> of your own doodle. Upgrade to a Paid Membership for High-Res PNG downloads & <strong>unlimited</strong> publishing!',
+    nonMemberHeading: '📦 Non-Member One-Time Purchase Tiers (USD)',
+    memberModalTitle: '👤 Member Center & Account',
+    adminModalTitle: '⚙️ doodlefun1208 Paid Membership Admin Backend'
+  },
+  'zh-TW': {
+    subTag: '線上著色與列印創意工作室',
+    showcaseNav: '🌟 會員作品畫廊',
+    pricingBtn: '💎 會員方案與價格',
+    memberBtn: '👤 會員中心',
+    adminBtn: '⚙️ 管理後台',
+    autosaveReady: '● 自動儲存已就緒',
+    autosaving: '⏳ 正在儲存進度...',
+    autosaved: '✓ 進度已自動儲存',
+    cats: {
+      all: '全部主題',
+      kids: '兒童專區',
+      adult: '成人舒壓',
+      mandala: '曼陀羅',
+      animals: '可愛動物',
+      holidays: '節慶主題',
+      nature: '自然花卉',
+      gallery: '🌟 會員作品畫廊'
+    },
+    tools: { fill: '01 區域填色', brush: '02 自由畫筆', erase: '07 橡皮擦', pan: '移動畫布' },
+    fx: { standard: '平滑實心', watercolor: '水彩暈染', crayon: '蠟筆粉彩', glitter: '閃亮金粉', neon: '霓虹發光' },
+    lblTools: '01-07 著色工具列',
+    lblFx: '✨ 特殊筆刷效果',
+    lblSize: '筆刷粗細',
+    lblPalette: '01 顏色表與調色盤',
+    lblActions: '03-06 紀錄與匯出',
+    undo: '↩️ 復原', redo: '↪️ 重做', zoomIn: '🔍+ 放大', zoomOut: '🔍- 縮小',
+    zoomReset: '100% 重設', clear: '🗑️ 清除',
+    download: '⬇️ 05 下載高畫質 PNG', printColored: '🖨️ 列印著色作品', printBlank: '📄 列印黑白線稿',
+    share: '🌟 發布並分享作品',
+    paidBadge: '👑 收費會員',
+    unlocked: '已解鎖', locked: '未解鎖', freeTrialBadge: '免費體驗',
+    lockTitle: '解鎖此張著色圖',
+    lockDesc: '每個帳號皆享有 1 張免費體驗額度，或訂閱會員／購買圖包立即解鎖更多主題！',
+    useFree: '🎁 使用免費體驗解鎖（剩 1 張）',
+    useCredit: '✨ 使用 1 點額度解鎖',
+    buyMore: '💎 訂閱會員 / 購買著色圖包',
+    paidOnlyDownload: '👑 高畫質 PNG 下載為「收費會員」專屬功能！請先升級會員方案。',
+    paidOnlyShare: '👑 您已使用過 1 次免費畫廊上傳額度。無限次發布作品為「收費會員」專屬功能，請升級方案！',
+    mgHeading: '🌟 會員作品展示畫廊',
+    mgSubheading: '欣賞社群分享的精彩著色作品！免費會員可上傳 1 張自己的塗鴉，收費會員可無限發布。',
+    mgPublishCanvas: '🎨 發布目前畫布作品',
+    mgUploadArt: '📤 上傳完成作品圖片',
+    pubModalTitle: '🌟 發布並分享作品到網站畫廊',
+    pubCanvasTab: '🎨 目前著色畫布',
+    pubUploadTab: '📤 上傳圖片檔 (PNG/JPG)',
+    pubTitleLabel: '作品名稱',
+    pubAuthorLabel: '創作者顯示名稱',
+    pubTagLabel: '主題分類',
+    pubSubmitBtn: '🚀 立即發布至會員作品畫廊',
+    pricingModalTitle: '💎 doodlefun1208 會員訂閱與單次購買方案',
+    freeTrialNotice: '每個註冊帳號皆享有 <strong>1 張免費體驗著色圖</strong> + <strong>1 次免費上傳自己的塗鴉到畫廊</strong>。升級為「收費會員」即可解鎖<strong>高畫質 PNG 下載</strong>與<strong>無限次發布作品</strong>！',
+    nonMemberHeading: '📦 非會員單次購買級距表 (USD)',
+    memberModalTitle: '👤 會員中心與帳號管理',
+    adminModalTitle: '⚙️ doodlefun1208 收費會員管理後台'
+  },
+  'es': {
+    subTag: 'Estudio de Colorear e Imprimir en Línea',
+    showcaseNav: '🌟 Galería Miembros',
+    pricingBtn: '💎 Planes y Precios',
+    memberBtn: '👤 Mi Cuenta',
+    adminBtn: '⚙️ Panel Admin',
+    autosaveReady: '● Autoguardado Listo',
+    autosaving: '⏳ Guardando...',
+    autosaved: '✓ Progreso Guardado',
+    cats: {
+      all: 'Todos los Temas',
+      kids: 'Niños',
+      adult: 'Adultos',
+      mandala: 'Mandala',
+      animals: 'Animales',
+      holidays: 'Festivos',
+      nature: 'Naturaleza',
+      gallery: '🌟 Galería Miembros'
+    },
+    tools: { fill: '01 Relleno Auto', brush: '02 Pincel Libre', erase: '07 Borrador', pan: 'Mover Lienzo' },
+    fx: { standard: 'Sólido Suave', watercolor: 'Acuarela', crayon: 'Crayón', glitter: 'Brillo', neon: 'Neón' },
+    lblTools: '01-07 Herramientas',
+    lblFx: '✨ Efectos de Pincel',
+    lblSize: 'Tamaño',
+    lblPalette: '01 Paleta de Colores',
+    lblActions: '03-06 Historial y Exportar',
+    undo: '↩️ Deshacer', redo: '↪️ Rehacer', zoomIn: '🔍+ Acercar', zoomOut: '🔍- Alejar',
+    zoomReset: '100% Reset', clear: '🗑️ Limpiar',
+    download: '⬇️ 05 Descargar PNG', printColored: '🖨️ Imprimir Color', printBlank: '📄 Imprimir Línea',
+    share: '🌟 Publicar y Compartir',
+    paidBadge: '👑 Pago',
+    unlocked: 'Desbloqueado', locked: 'Bloqueado', freeTrialBadge: 'Prueba Gratis',
+    lockTitle: 'Desbloquear Página para Colorear',
+    lockDesc: 'Cada cuenta incluye 1 página de prueba gratis, ¡o suscríbete para desbloquear más!',
+    useFree: '🎁 Desbloquear con Prueba Gratis (1)',
+    useCredit: '✨ Desbloquear con 1 Crédito',
+    buyMore: '💎 Suscribirse / Comprar Paquetes',
+    paidOnlyDownload: '👑 ¡La descarga PNG en alta resolución es exclusiva para Miembros de Pago!',
+    paidOnlyShare: '👑 Ya usaste tu 1 subida gratuita a la galería. La publicación ilimitada es exclusiva para Miembros de Pago — ¡mejora tu plan!',
+    mgHeading: '🌟 Galería de Obras de la Comunidad',
+    mgSubheading: 'Admira las obras compartidas por la comunidad. Los miembros gratis pueden subir 1 doodle propio; los de pago tienen publicaciones ilimitadas.',
+    mgPublishCanvas: '🎨 Publicar Lienzo Actual',
+    mgUploadArt: '📤 Subir Imagen Terminada',
+    pubModalTitle: '🌟 Publicar y Compartir Obra en el Sitio',
+    pubCanvasTab: '🎨 Lienzo Coloreado Actual',
+    pubUploadTab: '📤 Subir Archivo (PNG/JPG)',
+    pubTitleLabel: 'Título de la Obra',
+    pubAuthorLabel: 'Nombre del Artista',
+    pubTagLabel: 'Categoría',
+    pubSubmitBtn: '🚀 Publicar en la Galería Ahora',
+    pricingModalTitle: '💎 Planes y Precios de doodlefun1208',
+    freeTrialNotice: 'Cada cuenta recibe <strong>1 página de prueba gratis</strong>. ¡Hazte Miembro de Pago para descargar PNG en alta resolución y compartir tus obras en el sitio!',
+    nonMemberHeading: '📦 Paquetes de Compra Única para No Miembros (USD)',
+    memberModalTitle: '👤 Centro de Miembros y Cuenta',
+    adminModalTitle: '⚙️ Panel de Administración de doodlefun1208'
+  },
+  'ja': {
+    subTag: 'オンライン塗り絵＆印刷スタジオ',
+    showcaseNav: '🌟 会員ギャラリー',
+    pricingBtn: '💎 料金プラン',
+    memberBtn: '👤 マイページ',
+    adminBtn: '⚙️ 管理画面',
+    autosaveReady: '● 自動保存待機中',
+    autosaving: '⏳ 保存中...',
+    autosaved: '✓ 自動保存完了',
+    cats: {
+      all: 'すべて',
+      kids: 'キッズ',
+      adult: '大人向け',
+      mandala: 'マンダラ',
+      animals: '動物',
+      holidays: 'イベント・祝日',
+      nature: '自然・花',
+      gallery: '🌟 会員ギャラリー'
+    },
+    tools: { fill: '01 自動塗りつぶし', brush: '02 自由ブラシ', erase: '07 消しゴム', pan: '移動' },
+    fx: { standard: '通常ブラシ', watercolor: '水彩風', crayon: 'クレヨン', glitter: 'グリッター', neon: 'ネオン発光' },
+    lblTools: '01-07 塗り絵ツール',
+    lblFx: '✨ 特殊ブラシ効果',
+    lblSize: 'ブラシサイズ',
+    lblPalette: '01 カラーパレット',
+    lblActions: '03-06 履歴・出力',
+    undo: '↩️ 元に戻す', redo: '↪️ やり直し', zoomIn: '🔍+ 拡大', zoomOut: '🔍- 縮小',
+    zoomReset: '100% リセット', clear: '🗑️ クリア',
+    download: '⬇️ 05 高画質PNG保存', printColored: '🖨️ 塗り絵を印刷', printBlank: '📄 線画を印刷',
+    share: '🌟 作品を公開・共有',
+    paidBadge: '👑 有料会員',
+    unlocked: '解放済み', locked: 'ロック中', freeTrialBadge: '無料体験',
+    lockTitle: 'この塗り絵をアンロック',
+    lockDesc: '1アカウントにつき1枚無料体験できます。有料プラン登録でさらに多くの作品を楽しめます！',
+    useFree: '🎁 無料体験でアンロック（残り1枚）',
+    useCredit: '✨ 1クレジットでアンロック',
+    buyMore: '💎 会員登録 / パック購入',
+    paidOnlyDownload: '👑 高画質PNGダウンロードは有料会員限定機能です。プランをアップグレードしてください。',
+    paidOnlyShare: '👑 無料ギャラリー投稿枠（1回）を使い切りました。無制限投稿は有料会員限定です。プランをアップグレードしてください！',
+    mgHeading: '🌟 会員アートギャラリー',
+    mgSubheading: 'コミュニティの作品を鑑賞！無料会員は自分の落書きを1枚投稿可能、有料会員は無制限投稿できます。',
+    mgPublishCanvas: '🎨 現在のキャンバスを公開',
+    mgUploadArt: '📤 完成画像をアップロード',
+    pubModalTitle: '🌟 サイトに作品を公開・共有',
+    pubCanvasTab: '🎨 現在の塗り絵キャンバス',
+    pubUploadTab: '📤 画像ファイル選択 (PNG/JPG)',
+    pubTitleLabel: '作品タイトル',
+    pubAuthorLabel: 'ニックネーム',
+    pubTagLabel: 'テーマ分類',
+    pubSubmitBtn: '🚀 ギャラリーに公開する',
+    pricingModalTitle: '💎 doodlefun1208 会員プラン＆料金表',
+    freeTrialNotice: '全アカウントに<strong>1枚の無料体験塗り絵</strong>が付与されます。有料会員になると<strong>高画質PNGダウンロード</strong>や<strong>サイトへの作品公開・共有</strong>が可能になります！',
+    nonMemberHeading: '📦 非会員向け単品・回数券プラン (USD)',
+    memberModalTitle: '👤 マイページ・アカウント管理',
+    adminModalTitle: '⚙️ doodlefun1208 有料会員管理バックエンド'
+  },
+  'ko': {
+    subTag: '온라인 컬러링 & 프린트 스튜디오',
+    showcaseNav: '🌟 회원 갤러리',
+    pricingBtn: '💎 요금제 안내',
+    memberBtn: '👤 마이페이지',
+    adminBtn: '⚙️ 관리자 백엔드',
+    autosaveReady: '● 자동 저장 준비됨',
+    autosaving: '⏳ 저장 중...',
+    autosaved: '✓ 자동 저장 완료',
+    cats: {
+      all: '전체 테마',
+      kids: '어린이',
+      adult: '성인 힐링',
+      mandala: '만다라',
+      animals: '동물',
+      holidays: '명절·축제',
+      nature: '자연·꽃',
+      gallery: '🌟 회원 갤러리'
+    },
+    tools: { fill: '01 자동 채우기', brush: '02 자유 브러시', erase: '07 지우개', pan: '화면 이동' },
+    fx: { standard: '기본 브러시', watercolor: '수채화', crayon: '크레용', glitter: '글리터', neon: '네온 효과' },
+    lblTools: '01-07 컬러링 도구',
+    lblFx: '✨ 특수 브러시 효과',
+    lblSize: '브러시 크기',
+    lblPalette: '01 색상 팔레트',
+    lblActions: '03-06 실행 취소 및 저장',
+    undo: '↩️ 실행 취소', redo: '↪️ 다시 실행', zoomIn: '🔍+ 확대', zoomOut: '🔍- 축소',
+    zoomReset: '100% 초기화', clear: '🗑️ 지우기',
+    download: '⬇️ 05 고화질 PNG 저장', printColored: '🖨️ 컬러 인쇄', printBlank: '📄 도안 인쇄',
+    share: '🌟 작품 게시 및 공유',
+    paidBadge: '👑 유료회원',
+    unlocked: '잠금 해제됨', locked: '잠김', freeTrialBadge: '무료 체험',
+    lockTitle: '컬러링 도안 잠금 해제',
+    lockDesc: '계정당 1장 무료 체험이 제공됩니다. 멤버십 구독 또는 팩 구매로 더 많은 도안을 이용하세요!',
+    useFree: '🎁 무료 체험으로 잠금 해제 (1회 남음)',
+    useCredit: '✨ 1 크레딧으로 잠금 해제',
+    buyMore: '💎 멤버십 구독 / 도안 팩 구매',
+    paidOnlyDownload: '👑 고화질 PNG 다운로드는 유료 회원 전용 기능입니다. 요금제를 업그레이드해 주세요.',
+    paidOnlyShare: '👑 무료 갤러리 업로드 1회를 모두 사용했습니다. 무제한 게시는 유료 회원 전용입니다. 플랜을 업그레이드하세요!',
+    mgHeading: '🌟 회원 작품 갤러리',
+    mgSubheading: '커뮤니티 작품을 감상하세요! 무료 회원은 자신의 낙서 1장을 업로드할 수 있고, 유료 회원은 무제한 게시가 가능합니다.',
+    mgPublishCanvas: '🎨 현재 캔버스 게시하기',
+    mgUploadArt: '📤 완성 작품 이미지 업로드',
+    pubModalTitle: '🌟 웹사이트 갤러리에 작품 게시 및 공유',
+    pubCanvasTab: '🎨 현재 컬러링 캔버스',
+    pubUploadTab: '📤 이미지 파일 업로드 (PNG/JPG)',
+    pubTitleLabel: '작품 제목',
+    pubAuthorLabel: '작가 닉네임',
+    pubTagLabel: '테마 분류',
+    pubSubmitBtn: '🚀 갤러리에 지금 게시하기',
+    pricingModalTitle: '💎 doodlefun1208 멤버십 및 요금 안내',
+    freeTrialNotice: '모든 가입 계정에 <strong>1장의 무료 체험 도안</strong>이 제공됩니다. 유료 회원으로 업그레이드하면 <strong>고화질 PNG 다운로드</strong> 및 <strong>웹사이트 작품 공유</strong> 기능을 이용할 수 있습니다!',
+    nonMemberHeading: '📦 비회원 단품 및 묶음 구매 가격표 (USD)',
+    memberModalTitle: '👤 마이페이지 및 계정 정보',
+    adminModalTitle: '⚙️ doodlefun1208 유료 회원 관리자 백엔드'
+  }
+};
+
+let currentLang = localStorage.getItem('df1208_lang_v1') || 'en';
+if (!I18N[currentLang]) currentLang = 'en';
+function t(key) {
+  return (I18N[currentLang] && I18N[currentLang][key]) || I18N['en'][key] || key;
+}
+
+// ============================================================================
+// 2. PROCEDURAL VECTOR SVG COLORING LIBRARY (1000x1000 Crisp Line Art)
+// ============================================================================
+const svgWrap = (inner) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+const radial = (n, fn) => Array.from({ length: n }, (_, i) => fn(i * 360 / n, i)).join('');
+
+const BUILTIN_ARTWORKS = [
+  {
+    id: 'mandala_lotus',
+    cats: ['adult', 'mandala', 'nature'],
+    title: 'Mandala: Lotus Sanctuary',
+    svg: () => svgWrap(`
+      <circle cx="500" cy="500" r="460"/><circle cx="500" cy="500" r="420"/>
+      <circle cx="500" cy="500" r="310"/><circle cx="500" cy="500" r="190"/>
+      <circle cx="500" cy="500" r="95"/><circle cx="500" cy="500" r="40"/>
+      ${radial(16, a => `<ellipse cx="500" cy="135" rx="28" ry="52" transform="rotate(${a} 500 500)"/>`)}
+      ${radial(16, a => `<path d="M500 190 Q535 250 500 310 Q465 250 500 190 Z" transform="rotate(${a + 11.25} 500 500)"/>`)}
+      ${radial(12, a => `<ellipse cx="500" cy="250" rx="36" ry="60" transform="rotate(${a} 500 500)"/>`)}
+      ${radial(8, a => `<path d="M500 310 Q555 370 500 405 Q445 370 500 310 Z" transform="rotate(${a} 500 500)"/>`)}
+      ${radial(16, a => `<circle cx="500" cy="68" r="14" transform="rotate(${a} 500 500)"/>`)}
+    `)
+  },
+  {
+    id: 'mandala_sun',
+    cats: ['adult', 'mandala'],
+    title: 'Mandala: Geometric Sun',
+    svg: () => svgWrap(`
+      <circle cx="500" cy="500" r="455"/><circle cx="500" cy="500" r="360"/>
+      <circle cx="500" cy="500" r="240"/><circle cx="500" cy="500" r="130"/><circle cx="500" cy="500" r="55"/>
+      ${radial(24, a => `<polygon points="500,45 518,140 482,140" transform="rotate(${a} 500 500)"/>`)}
+      ${radial(12, a => `<rect x="465" y="160" width="70" height="70" rx="12" transform="rotate(${a} 500 500)"/>`)}
+      ${radial(12, a => `<circle cx="500" cy="300" r="34" transform="rotate(${a + 15} 500 500)"/>`)}
+      ${radial(8, a => `<ellipse cx="500" cy="405" rx="22" ry="48" transform="rotate(${a} 500 500)"/>`)}
+    `)
+  },
+  {
+    id: 'animal_cat',
+    cats: ['kids', 'animals'],
+    title: 'Cute Kitten & Yarn Ball',
+    svg: () => svgWrap(`
+      <rect x="40" y="40" width="920" height="920" rx="30"/>
+      <polygon points="310,330 270,150 420,245"/>
+      <polygon points="690,330 730,150 580,245"/>
+      <polygon points="325,305 298,190 395,252"/>
+      <polygon points="675,305 702,190 605,252"/>
+      <ellipse cx="500" cy="380" rx="210" ry="175"/>
+      <circle cx="420" cy="360" r="34"/><circle cx="420" cy="360" r="14"/>
+      <circle cx="580" cy="360" r="34"/><circle cx="580" cy="360" r="14"/>
+      <polygon points="482,415 518,415 500,438"/>
+      <path d="M500 438 Q470 475 440 450"/><path d="M500 438 Q530 475 560 450"/>
+      <line x1="250" y1="390" x2="350" y2="405"/><line x1="250" y1="435" x2="350" y2="430"/>
+      <line x1="750" y1="390" x2="650" y2="405"/><line x1="750" y1="435" x2="650" y2="430"/>
+      <path d="M350 530 Q300 760 360 850 L640 850 Q700 760 650 530 Z"/>
+      <ellipse cx="420" cy="835" rx="55" ry="32"/><ellipse cx="580" cy="835" rx="55" ry="32"/>
+      <circle cx="770" cy="790" r="75"/>
+      <path d="M710 760 Q770 740 830 760"/><path d="M700 800 Q770 780 840 800"/>
+      <path d="M740 725 Q760 790 735 855"/><path d="M640 845 Q680 870 715 840"/>
+    `)
+  },
+  {
+    id: 'animal_owl',
+    cats: ['adult', 'animals', 'mandala'],
+    title: 'Forest Mandala Owl',
+    svg: () => svgWrap(`
+      <path d="M80 830 Q500 790 920 840 L920 885 Q500 835 80 875 Z"/>
+      <ellipse cx="500" cy="540" rx="230" ry="270"/>
+      <path d="M275 450 Q190 580 285 730 Q340 620 310 470 Z"/>
+      <path d="M725 450 Q810 580 715 730 Q660 620 690 470 Z"/>
+      <path d="M310 270 L280 160 L400 225 Q500 200 600 225 L720 160 L690 270"/>
+      <circle cx="415" cy="330" r="75"/><circle cx="415" cy="330" r="45"/><circle cx="415" cy="330" r="18"/>
+      <circle cx="585" cy="330" r="75"/><circle cx="585" cy="330" r="45"/><circle cx="585" cy="330" r="18"/>
+      <polygon points="475,385 525,385 500,445"/>
+      <path d="M390 520 Q445 565 500 520 Q555 565 610 520"/>
+      <path d="M370 600 Q435 645 500 600 Q565 645 630 600"/>
+      <path d="M400 680 Q450 720 500 680 Q550 720 600 680"/>
+      <ellipse cx="435" cy="815" rx="35" ry="20"/><ellipse cx="565" cy="815" rx="35" ry="20"/>
+    `)
+  },
+  {
+    id: 'holiday_xmas',
+    cats: ['kids', 'holidays'],
+    title: 'Holiday: Festive Christmas Tree',
+    svg: () => svgWrap(`
+      <rect x="40" y="40" width="920" height="920" rx="28"/>
+      <polygon points="500,95 524,165 598,165 538,208 560,278 500,235 440,278 462,208 402,165 476,165"/>
+      <polygon points="500,235 330,420 670,420"/>
+      <polygon points="500,360 270,585 730,585"/>
+      <polygon points="500,510 210,760 790,760"/>
+      <rect x="445" y="760" width="110" height="110"/>
+      <circle cx="450" cy="360" r="22"/><circle cx="555" cy="375" r="22"/>
+      <circle cx="390" cy="520" r="26"/><circle cx="500" cy="495" r="26"/><circle cx="610" cy="530" r="26"/>
+      <circle cx="330" cy="690" r="28"/><circle cx="450" cy="670" r="28"/><circle cx="570" cy="700" r="28"/><circle cx="675" cy="680" r="28"/>
+      <rect x="210" y="790" width="110" height="90"/><line x1="265" y1="790" x2="265" y2="880"/><line x1="210" y1="835" x2="320" y2="835"/>
+      <rect x="670" y="780" width="120" height="100"/><line x1="730" y1="780" x2="730" y2="880"/><line x1="670" y1="830" x2="790" y2="830"/>
+    `)
+  },
+  {
+    id: 'holiday_lantern',
+    cats: ['adult', 'holidays'],
+    title: 'Holiday: Lunar Festival Lantern',
+    svg: () => svgWrap(`
+      <rect x="40" y="40" width="920" height="920" rx="28"/>
+      <line x1="500" y1="40" x2="500" y2="150"/>
+      <rect x="410" y="150" width="180" height="45" rx="10"/>
+      <ellipse cx="500" cy="440" rx="250" ry="250"/>
+      <ellipse cx="500" cy="440" rx="170" ry="250"/>
+      <ellipse cx="500" cy="440" rx="85" ry="250"/>
+      <circle cx="500" cy="440" r="95" fill="#ffffff"/>
+      <circle cx="500" cy="440" r="70"/>
+      ${radial(8, a => `<ellipse cx="500" cy="400" rx="14" ry="26" transform="rotate(${a} 500 440)"/>`)}
+      <rect x="410" y="690" width="180" height="45" rx="10"/>
+      <line x1="450" y1="735" x2="440" y2="890"/>
+      <line x1="483" y1="735" x2="480" y2="910"/>
+      <line x1="517" y1="735" x2="520" y2="910"/>
+      <line x1="550" y1="735" x2="560" y2="890"/>
+      <path d="M110 250 a35 35 0 0 1 60 -20 a45 45 0 0 1 85 15 a30 30 0 0 1 0 45 H125 a30 30 0 0 1 -15 -40 Z"/>
+      <path d="M720 620 a35 35 0 0 1 60 -20 a45 45 0 0 1 85 15 a30 30 0 0 1 0 45 H735 a30 30 0 0 1 -15 -40 Z"/>
+    `)
+  },
+  {
+    id: 'nature_sunflower',
+    cats: ['kids', 'adult', 'nature'],
+    title: 'Nature: Blooming Sunflower',
+    svg: () => svgWrap(`
+      <rect x="40" y="40" width="920" height="920" rx="28"/>
+      <circle cx="500" cy="390" r="85"/>
+      <circle cx="500" cy="390" r="55"/>
+      ${radial(16, a => `<ellipse cx="500" cy="215" rx="34" ry="88" transform="rotate(${a} 500 390)"/>`)}
+      <rect x="484" y="555" width="32" height="340" rx="10"/>
+      <path d="M516 710 Q670 630 720 735 Q620 800 516 710 Z"/>
+      <path d="M484 650 Q330 570 280 675 Q380 740 484 650 Z"/>
+      <path d="M90 895 H910"/>
+    `)
+  },
+  {
+    id: 'kids_rocket',
+    cats: ['kids'],
+    title: 'Kids: Space Rocket Adventure',
+    svg: () => svgWrap(`
+      <rect x="40" y="40" width="920" height="920" rx="28"/>
+      <path d="M500 130 Q630 320 610 640 L390 640 Q370 320 500 130 Z"/>
+      <path d="M432 260 L568 260"/>
+      <circle cx="500" cy="410" r="68"/><circle cx="500" cy="410" r="46"/>
+      <path d="M395 510 L280 680 L390 640 Z"/>
+      <path d="M605 510 L720 680 L610 640 Z"/>
+      <rect x="475" y="520" width="50" height="150" rx="20"/>
+      <path d="M425 640 Q450 820 500 860 Q550 820 575 640 Z"/>
+      <path d="M460 640 Q480 750 500 780 Q520 750 540 640 Z"/>
+      <circle cx="210" cy="240" r="55"/>
+      <ellipse cx="210" cy="240" rx="95" ry="22" transform="rotate(-20 210 240)"/>
+      <circle cx="790" cy="310" r="38"/>
+      <polygon points="780,150 792,180 824,180 798,198 808,228 780,210 752,228 762,198 736,180 768,180"/>
+      <polygon points="220,460 230,485 256,485 235,500 243,525 220,510 197,525 205,500 184,485 210,485"/>
+    `)
+  }
+];
+
+// ============================================================================
+// 3. PRICING TIERS DATA (Exact User Requirements in USD)
+// ============================================================================
+const SUBSCRIPTION_PLANS = [
+  {
+    id: 'sub_monthly',
+    name: 'Monthly Membership',
+    price: 3.99,
+    period: '/ month (10 coloring pages / mo + Download & Share)',
+    credits: 10,
+    type: 'monthly',
+    badge: 'STARTER PLAN'
+  },
+  {
+    id: 'sub_annual',
+    name: 'Annual VIP Membership',
+    price: 99.99,
+    period: '/ year (Unlimited access + Download & Share)',
+    credits: 9999,
+    type: 'annual',
+    highlight: true,
+    badge: 'ALL-ACCESS VIP'
+  },
+  {
+    id: 'pack_theme30',
+    name: 'Large Theme Collection Pack',
+    price: 50,
+    period: 'One-Time Purchase (30 curated pages + Download & Share)',
+    credits: 30,
+    type: 'pack',
+    badge: 'THEME BUNDLE'
+  }
+];
+
+const NON_MEMBER_TIERS = [
+  { id: 'nm_1',   name: 'Non-Member Single Page',    pages: 1,   price: 5 },
+  { id: 'nm_5',   name: '5 Coloring Pages Pack',     pages: 5,   price: 15 },
+  { id: 'nm_20',  name: '10–20 Coloring Pages Pack', pages: 20,  price: 30 },
+  { id: 'nm_30',  name: '20–30 Coloring Pages Pack', pages: 30,  price: 50 },
+  { id: 'nm_40',  name: '30–40 Coloring Pages Pack', pages: 40,  price: 60 },
+  { id: 'nm_50',  name: '40–50 Coloring Pages Pack', pages: 50,  price: 70 },
+  { id: 'nm_60',  name: '50–60 Coloring Pages Pack', pages: 60,  price: 80 },
+  { id: 'nm_70',  name: '60–70 Coloring Pages Pack', pages: 70,  price: 90 },
+  { id: 'nm_80',  name: '70–80 Coloring Pages Pack', pages: 80,  price: 100 },
+  { id: 'nm_90',  name: '80–90 Coloring Pages Pack', pages: 90,  price: 110 },
+  { id: 'nm_100', name: '90–100 Coloring Pages Pack',pages: 100, price: 120 }
+];
+
+// ============================================================================
+// 4. DATABASE / STORAGE LAYER (Account, Free Trial, Paid Permissions & Gallery)
+// ============================================================================
+const STORAGE_KEYS = {
+  USERS: 'df1208_users_v1',
+  CURRENT_EMAIL: 'df1208_current_email_v1',
+  ORDERS: 'df1208_orders_v1',
+  CUSTOM_ART: 'df1208_custom_art_v1',
+  HIDDEN_BUILTIN_ART: 'df1208_hidden_builtin_art_v1',
+  PUBLIC_FREE_ART: 'df1208_public_free_art_v1',
+  PAY_LINKS: 'df1208_pay_links_v1',
+  ADMIN_CRED: 'df1208_admin_cred_v2',
+  SHOWCASE: 'df1208_showcase_v1',
+  SHOWCASE_LIKED: 'df1208_showcase_liked_v1',
+  HIDDEN_SHOWCASE: 'df1208_hidden_showcase_v1',
+  VISITOR_STATS: 'df1208_visitor_stats_v1',
+  VISITOR_ID: 'df1208_visitor_id_v1'
+};
+
+function loadJSON(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) { return fallback; }
+}
+function saveJSON(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+}
+
+// ============================================================================
+// Visitor / Daily Traffic Tracking (client-side)
+// ============================================================================
+function getTodayKey() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+function getYesterdayKey() {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function getOrCreateVisitorId() {
+  let vid = localStorage.getItem(STORAGE_KEYS.VISITOR_ID);
+  if (!vid) {
+    vid = 'v_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+    localStorage.setItem(STORAGE_KEYS.VISITOR_ID, vid);
+  }
+  return vid;
+}
+
+function recordPageVisit() {
+  const today = getTodayKey();
+  const vid = getOrCreateVisitorId();
+  let stats = loadJSON(STORAGE_KEYS.VISITOR_STATS, {});
+  if (!stats[today]) {
+    stats[today] = { visits: 0, uniqueIds: [] };
+  }
+  stats[today].visits = (stats[today].visits || 0) + 1;
+  if (!stats[today].uniqueIds.includes(vid)) {
+    stats[today].uniqueIds.push(vid);
+  }
+  // Keep only last 30 days to avoid localStorage bloat
+  const keys = Object.keys(stats).sort().reverse();
+  if (keys.length > 30) {
+    keys.slice(30).forEach(k => delete stats[k]);
+  }
+  saveJSON(STORAGE_KEYS.VISITOR_STATS, stats);
+}
+
+function getVisitorStatsSummary() {
+  const stats = loadJSON(STORAGE_KEYS.VISITOR_STATS, {});
+  const today = getTodayKey();
+  const yesterday = getYesterdayKey();
+  const todayData = stats[today] || { visits: 0, uniqueIds: [] };
+  const yestData = stats[yesterday] || { visits: 0, uniqueIds: [] };
+
+  // Last 7 days
+  const last7 = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const key = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const dayData = stats[key] || { visits: 0, uniqueIds: [] };
+    last7.push({
+      date: key,
+      visits: dayData.visits || 0,
+      unique: (dayData.uniqueIds || []).length
+    });
+  }
+  return {
+    todayVisits: todayData.visits || 0,
+    todayUnique: (todayData.uniqueIds || []).length,
+    yesterdayVisits: yestData.visits || 0,
+    yesterdayUnique: (yestData.uniqueIds || []).length,
+    last7
+  };
+}
+
+// Record visit immediately on load
+recordPageVisit();
+
+let usersDB = loadJSON(STORAGE_KEYS.USERS, {});
+let ordersDB = loadJSON(STORAGE_KEYS.ORDERS, []);
+let customArtworks = loadJSON(STORAGE_KEYS.CUSTOM_ART, []);
+let remoteArtworks = [];
+let remoteShowcase = [];
+let showcaseLikedIds = loadJSON(STORAGE_KEYS.SHOWCASE_LIKED, []);
+let hiddenShowcaseIds = loadJSON(STORAGE_KEYS.HIDDEN_SHOWCASE, []);
+let hiddenBuiltinArtIds = loadJSON(STORAGE_KEYS.HIDDEN_BUILTIN_ART, []);
+let publicFreeArtIds = loadJSON(STORAGE_KEYS.PUBLIC_FREE_ART, []);
+let paymentConfig = loadJSON(STORAGE_KEYS.PAY_LINKS, {
+  stripeLink: '',
+  applePayLink: ''
+});
+let showcaseDB = loadJSON(STORAGE_KEYS.SHOWCASE, [
+  {
+    id: 'demo_show_1',
+    title: 'Golden Lotus Mandala',
+    author: 'Sophia M. (Annual VIP)',
+    category: 'Mandala',
+    likes: 24,
+    likedBy: [],
+    createdAt: '2026-12-08',
+    imageDataUrl: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#fff7ed"/><circle cx="300" cy="300" r="240" fill="#fed7aa" stroke="#9a3412" stroke-width="6"/><circle cx="300" cy="300" r="165" fill="#fdba74" stroke="#9a3412" stroke-width="6"/><circle cx="300" cy="300" r="95" fill="#fb923c" stroke="#9a3412" stroke-width="6"/><circle cx="300" cy="300" r="42" fill="#facc15" stroke="#9a3412" stroke-width="6"/></svg>`)
+  },
+  {
+    id: 'demo_show_2',
+    title: 'Festive Holiday Tree',
+    author: 'Liam K. (Monthly Member)',
+    category: 'Holidays',
+    likes: 18,
+    likedBy: [],
+    createdAt: '2026-12-09',
+    imageDataUrl: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600"><rect width="600" height="600" fill="#f0fdf4"/><polygon points="300,90 150,460 450,460" fill="#22c55e" stroke="#14532d" stroke-width="6"/><rect x="265" y="460" width="70" height="70" fill="#92400e" stroke="#451a03" stroke-width="6"/><circle cx="300" cy="210" r="18" fill="#ef4444"/><circle cx="250" cy="320" r="18" fill="#facc15"/><circle cx="350" cy="340" r="18" fill="#3b82f6"/></svg>`)
+  }
+]);
+let adminCred = loadJSON(STORAGE_KEYS.ADMIN_CRED, null); // { email, passwordHash, hideBtn }
+let adminUnlocked = false;
+
+async function sha256Hex(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function applyAdminStealthVisibility() {
+  const btn = document.getElementById('btnAdmin');
+  if (!btn) return;
+  btn.style.display = (adminCred && adminCred.hideBtn) ? 'none' : '';
+}
+
+// Never expose the built-in guest email in any user-facing interface or export.
+const PRIVATE_GUEST_EMAIL = 'guest@doodlefun1208.com';
+function displayAccountEmail(email) {
+  return String(email || '').toLowerCase() === PRIVATE_GUEST_EMAIL ? 'Private account' : String(email || '');
+}
+
+// Ensure default guest account exists with 1 Free Trial page
+let currentEmail = localStorage.getItem(STORAGE_KEYS.CURRENT_EMAIL) || 'guest@doodlefun1208.com';
+if (!usersDB[currentEmail]) {
+  usersDB[currentEmail] = {
+    email: currentEmail,
+    password: '',
+    plan: 'free', // 'free' | 'monthly' | 'annual'
+    isPaidMember: false,
+    freeTrialUsed: false,
+    credits: 0,
+    unlockedIds: [],
+    galleryUploadCount: 0,   // Free members can upload 1 personal doodle to Member Gallery
+    createdAt: Date.now()
+  };
+  saveJSON(STORAGE_KEYS.USERS, usersDB);
+  localStorage.setItem(STORAGE_KEYS.CURRENT_EMAIL, currentEmail);
+}
+
+// Migration: ensure existing users have galleryUploadCount field
+Object.keys(usersDB).forEach(em => {
+  if (typeof usersDB[em].galleryUploadCount !== 'number') {
+    usersDB[em].galleryUploadCount = 0;
+  }
+});
+saveJSON(STORAGE_KEYS.USERS, usersDB);
+
+function getCurrentUser() {
+  return usersDB[currentEmail];
+}
+function saveUsers() {
+  saveJSON(STORAGE_KEYS.USERS, usersDB);
+}
+
+// Paid Member check: required for High-Res PNG download & publishing/sharing artworks on the website
+function isPaidMember(u = getCurrentUser()) {
+  if (!u) return false;
+  return u.plan === 'monthly' || u.plan === 'annual' || u.isPaidMember === true;
+}
+
+// ============================================================================
+// 5. CANVAS ENGINE (7 Essential Tools + Special Brushes + Line-Art Mask)
+// ============================================================================
+const paintCanvas = document.getElementById('paintCanvas');
+const lineCanvas = document.getElementById('lineCanvas');
+const pCtx = paintCanvas.getContext('2d', { willReadFrequently: true });
+const lCtx = lineCanvas.getContext('2d', { willReadFrequently: true });
+
+const PALETTE = [
+  '#ef4444', '#f97316', '#f59e0b', '#eab308', '#84cc16', '#22c55e', '#10b981', '#06b6d4',
+  '#0ea5e9', '#3b82f6', '#6366f1', '#8b5cf6', '#a855f7', '#ec4899', '#f43f5e', '#78350f',
+  '#b45309', '#d97706', '#fde047', '#bbf7d0', '#bae6fd', '#ddd6fe', '#fbcfe8', '#ffffff',
+  '#e5e7eb', '#9ca3af', '#4b5563', '#1f2937', '#111827', '#fda4af', '#67e8f9', '#86efac'
+];
+
+let state = {
+  category: 'all',
+  currentArt: null,
+  tool: 'fill',        // 'fill' | 'brush' | 'erase' | 'pan'
+  brushFx: 'standard', // 'standard' | 'watercolor' | 'crayon' | 'glitter' | 'neon'
+  color: '#ef4444',
+  size: 14,
+  zoom: 1,
+  undoStack: [],
+  redoStack: [],
+  lineMask: null,
+  thumbCache: {}
+};
+
+function getAllArtworks() {
+  const seen = new Set();
+  return [
+    ...remoteArtworks.filter(a => !hiddenBuiltinArtIds.includes(a.id)),
+    ...BUILTIN_ARTWORKS.filter(a => !hiddenBuiltinArtIds.includes(a.id)),
+    ...customArtworks
+  ].filter(a => {
+    if (!a || !a.id || seen.has(a.id)) return false;
+    seen.add(a.id);
+    return true;
+  }).map(a => {
+    // Animals/Nature sections removed: animals live in Kids, nature keeps its other cats.
+    let cats = [...new Set((a.cats || []).filter(c => c !== 'nature').map(c => c === 'animals' ? 'kids' : c))];
+    if (!cats.length) cats = ['kids'];
+    return cats.join() === (a.cats || []).join() ? a : { ...a, cats };
+  });
+}
+
+// Daily festival artworks published to Supabase (coloring_artworks table).
+// Silent fallback: if the table does not exist yet or the request fails,
+// the built-in gallery keeps working exactly as before.
+// Admin-uploaded coloring pages sync to Supabase coloring_artworks
+// (id custom_*, image stored as data URL in the svg column), so guests
+// see them too. Before this they lived only in the uploader's browser.
+async function pushCustomArtworkToRemote(art) {
+  try {
+    if (!art || !art.id || !String(art.id).startsWith('custom_')) return;
+    const dataUrl = art.dataUrl || '';
+    if (!dataUrl.startsWith('data:image/') || dataUrl.length >= 3000000) return;
+    let cats = [...new Set((art.cats || []).filter(c => c !== 'nature')
+      .map(c => c === 'animals' ? 'kids' : c))];
+    if (!cats.length) cats = ['kids'];
+    const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Taipei' });
+    const res = await fetch(DOODLEFUN_SUPABASE_URL + '/rest/v1/coloring_artworks', {
+      method: 'POST',
+      headers: {
+        apikey: DOODLEFUN_SUPABASE_ANON_KEY,
+        Authorization: 'Bearer ' + DOODLEFUN_SUPABASE_ANON_KEY,
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=ignore-duplicates'
+      },
+      body: JSON.stringify([{
+        id: String(art.id),
+        title: String(art.title || 'Untitled').slice(0, 200),
+        cats,
+        svg: dataUrl,
+        festival: 'custom',
+        publish_date: today
+      }])
+    });
+    if (res.ok && !remoteArtworks.some(a => a.id === art.id)) {
+      remoteArtworks.unshift({ ...art, cats });
+      renderCategoriesAndGallery();
+    }
+  } catch (e) { /* stays local; retried on next load */ }
+}
+
+async function loadRemoteArtworks() {
+  try {
+    const url = DOODLEFUN_SUPABASE_URL + '/rest/v1/coloring_artworks'
+      + '?select=id,title,cats,svg,festival,publish_date'
+      + '&order=publish_date.desc,created_at.desc&limit=300';
+    const res = await fetch(url, {
+      headers: {
+        apikey: DOODLEFUN_SUPABASE_ANON_KEY,
+        Authorization: 'Bearer ' + DOODLEFUN_SUPABASE_ANON_KEY
+      }
+    });
+    if (!res.ok) return;
+    const rows = await res.json();
+    if (!Array.isArray(rows)) return;
+    remoteArtworks = rows
+      .filter(r => r && r.id && r.title && typeof r.svg === 'string'
+        && (r.svg.trim().startsWith('<svg') || r.svg.startsWith('data:image/')))
+      .map(r => {
+        const base = {
+          id: String(r.id),
+          title: String(r.title),
+          cats: Array.isArray(r.cats) && r.cats.length ? r.cats.map(String) : ['holidays'],
+          festival: r.festival || '',
+          publishDate: r.publish_date || ''
+        };
+        return r.svg.startsWith('data:image/')
+          ? { ...base, dataUrl: r.svg }
+          : { ...base, svg: () => r.svg };
+      });
+    if (remoteArtworks.length) renderCategoriesAndGallery();
+    // Migrate admin-uploaded gallery images that only exist in this
+    // browser's localStorage, so guests on other devices can see them.
+    const remoteIds = new Set(remoteArtworks.map(a => a.id));
+    for (const art of customArtworks) {
+      if (art && art.id && !remoteIds.has(art.id)) pushCustomArtworkToRemote(art);
+    }
+  } catch (e) { /* offline / table not created yet: keep built-in gallery */ }
+}
+
+// Member Gallery shared artworks published to Supabase (shared_artworks).
+// Before this, the gallery lived only in each browser's localStorage, so
+// visitors saw only the 2 built-in demos. Now published works are shared:
+// everyone reads the same list, new publishes are POSTed, and works that
+// only exist locally (e.g. published before this change) are migrated up
+// automatically on load. No email / likedBy is ever sent to Supabase;
+// liked state stays in this browser's localStorage.
+function showcaseHeaders(extra) {
+  return Object.assign({
+    apikey: DOODLEFUN_SUPABASE_ANON_KEY,
+    Authorization: 'Bearer ' + DOODLEFUN_SUPABASE_ANON_KEY
+  }, extra || {});
+}
+
+function getShowcaseList() {
+  const seen = new Set();
+  return [
+    ...remoteShowcase,
+    ...showcaseDB.filter(item => !remoteShowcase.some(r => r.id === item.id))
+  ].filter(item => {
+    if (!item || !item.id || seen.has(item.id)) return false;
+    if (hiddenShowcaseIds.includes(item.id)) return false;
+    seen.add(item.id);
+    return true;
+  });
+}
+
+function isShowcaseLiked(item) {
+  return showcaseLikedIds.includes(item.id)
+    || (item.likedBy || []).includes(currentEmail);
+}
+
+async function pushShowcaseToRemote(item) {
+  try {
+    if (!item || !item.id || !item.imageDataUrl) return false;
+    if (!String(item.imageDataUrl).startsWith('data:image/')) return false;
+    if (String(item.imageDataUrl).length >= 3000000) return false;
+    const res = await fetch(DOODLEFUN_SUPABASE_URL + '/rest/v1/shared_artworks', {
+      method: 'POST',
+      headers: showcaseHeaders({
+        'Content-Type': 'application/json',
+        Prefer: 'resolution=ignore-duplicates,return=minimal'
+      }),
+      body: JSON.stringify({
+        id: String(item.id),
+        title: String(item.title || 'Untitled Creation').slice(0, 200),
+        author: String(item.author || 'Anonymous').slice(0, 100),
+        category: item.category || 'Art',
+        image_data_url: item.imageDataUrl,
+        likes: Math.max(0, Math.min(100000, item.likes || 1))
+      })
+    });
+    return res.ok;
+  } catch (e) { return false; }
+}
+
+async function loadRemoteShowcase() {
+  try {
+    const url = DOODLEFUN_SUPABASE_URL + '/rest/v1/shared_artworks'
+      + '?select=id,title,author,category,image_data_url,likes,created_at'
+      + '&order=created_at.desc&limit=200';
+    const res = await fetch(url, { headers: showcaseHeaders() });
+    if (!res.ok) return;
+    const rows = await res.json();
+    if (!Array.isArray(rows)) return;
+
+    // Keep this browser's liked state for works it already knows.
+    let likedChanged = false;
+    showcaseDB.forEach(item => {
+      if ((item.likedBy || []).includes(currentEmail)
+          && !showcaseLikedIds.includes(item.id)) {
+        showcaseLikedIds.push(item.id);
+        likedChanged = true;
+      }
+    });
+    if (likedChanged) saveJSON(STORAGE_KEYS.SHOWCASE_LIKED, showcaseLikedIds);
+
+    remoteShowcase = rows
+      .filter(r => r && r.id && r.image_data_url)
+      .map(r => ({
+        id: String(r.id),
+        title: String(r.title || 'Untitled Creation'),
+        author: String(r.author || 'Anonymous'),
+        category: r.category || 'Art',
+        likes: r.likes || 0,
+        likedBy: showcaseLikedIds.includes(String(r.id)) ? [currentEmail] : [],
+        createdAt: String(r.created_at || '').slice(0, 10),
+        imageDataUrl: r.image_data_url
+      }));
+
+    // Auto-migrate local-only works (published before sharing existed,
+    // demos excluded) so other visitors can see them too.
+    const remoteIds = new Set(remoteShowcase.map(r => r.id));
+    const localOnly = showcaseDB.filter(item =>
+      item && item.id && !String(item.id).startsWith('demo_') && !remoteIds.has(item.id));
+    for (const item of localOnly) {
+      const ok = await pushShowcaseToRemote(item);
+      if (ok) {
+        remoteShowcase.unshift({
+          id: item.id,
+          title: item.title,
+          author: item.author,
+          category: item.category || 'Art',
+          likes: item.likes || 1,
+          likedBy: isShowcaseLiked(item) ? [currentEmail] : [],
+          createdAt: item.createdAt || '',
+          imageDataUrl: item.imageDataUrl
+        });
+      }
+    }
+    remoteShowcase.sort((a, b) =>
+      String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+
+    if (state.category === 'gallery') renderCategoriesAndGallery();
+  } catch (e) { /* offline / table not created yet: keep local gallery */ }
+}
+
+function isArtUnlocked(artId) {
+  const u = getCurrentUser();
+  if (!u) return publicFreeArtIds.includes(artId);
+  if (publicFreeArtIds.includes(artId)) return true;
+  if (u.plan === 'annual') return true;
+  return (u.unlockedIds || []).includes(artId);
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function getThumbDataUrl(art) {
+  if (art.dataUrl) return art.dataUrl;
+  if (!state.thumbCache[art.id]) {
+    state.thumbCache[art.id] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(art.svg());
+  }
+  return state.thumbCache[art.id];
+}
+
+// ============================================================================
+// 6. UI RENDERING
+// ============================================================================
+function renderHeaderAndBadges() {
+  const u = getCurrentUser();
+  const paid = isPaidMember(u);
+  document.documentElement.lang = currentLang;
+  document.getElementById('langSelect').value = currentLang;
+
+  document.getElementById('subTag').textContent = t('subTag');
+  document.getElementById('btnShowcaseNav').textContent = t('showcaseNav');
+  document.getElementById('btnPricing').textContent = t('pricingBtn');
+  document.getElementById('btnMember').textContent = t('memberBtn');
+  const loginBtn = document.getElementById('btnLogin');
+  if (loginBtn) {
+    const isGuest = !u || u.email === 'guest@doodlefun1208.com';
+    loginBtn.textContent = isGuest ? '🔐 登入' : '👤 ' + (u.displayName || displayAccountEmail(u.email));
+    loginBtn.title = isGuest ? 'Google / Facebook / Instagram / TikTok / QR Code 登入' : '已登入，點開會員中心';
+  }
+  document.getElementById('btnAdmin').textContent = t('adminBtn');
+
+  const badge = document.getElementById('creditBadge');
+  if (u.plan === 'annual') {
+    badge.textContent = '👑 Annual VIP Unlimited';
+  } else if (paid) {
+    badge.textContent = `👑 Paid Member ｜ Credits: ${u.credits}`;
+  } else {
+    const freeLeft = u.freeTrialUsed ? 0 : 1;
+    badge.textContent = `🎁 Free Trial: ${freeLeft} ｜ Credits: ${u.credits}`;
+  }
+
+  const statusText = document.getElementById('statusText');
+  const freeGalleryLeft = Math.max(0, 1 - (u.galleryUploadCount || 0));
+  statusText.innerHTML = paid
+    ? `Account: <strong>${escapeHtml(u.displayName || displayAccountEmail(u.email))}</strong> (<strong>👑 Paid Member</strong>) ｜ High-Res PNG Download & Unlimited Gallery Publishing Unlocked!`
+    : `Account: <strong>${escapeHtml(u.displayName || displayAccountEmail(u.email))}</strong> ｜ <strong>1 Free Trial</strong> page + <strong>${freeGalleryLeft} free Gallery upload</strong> left. Upgrade for unlimited publishing & PNG download!`;
+}
+
+function renderCategoriesAndGallery() {
+  const catTabs = document.getElementById('catTabs');
+  const cats = ['all', 'kids', 'adult', 'mandala', 'holidays', 'gallery'];
+  const catLabelsMap = t('cats');
+
+  catTabs.innerHTML = cats.map(c =>
+    `<button class="cat-tab ${state.category === c ? 'active' : ''}" data-cat="${c}">${catLabelsMap[c]}</button>`
+  ).join('');
+  catTabs.querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => {
+      state.category = btn.dataset.cat;
+      renderCategoriesAndGallery();
+    };
+  });
+
+  const strip = document.getElementById('galleryStrip');
+  const workspaceEl = document.getElementById('mainWorkspace');
+  const mgSection = document.getElementById('memberGallerySection');
+
+  if (state.category === 'gallery') {
+    strip.style.display = 'none';
+    workspaceEl.style.display = 'none';
+    mgSection.classList.add('show');
+    renderMemberGallery();
+    return;
+  } else {
+    strip.style.display = 'flex';
+    workspaceEl.style.display = '';
+    mgSection.classList.remove('show');
+  }
+
+  const list = getAllArtworks().filter(a => state.category === 'all' || (a.cats && a.cats.includes(state.category)));
+  const u = getCurrentUser();
+
+  strip.innerHTML = list.map(art => {
+    const unlocked = isArtUnlocked(art.id);
+    const isCurrent = state.currentArt && state.currentArt.id === art.id;
+    let badgeHtml = '';
+    if (publicFreeArtIds.includes(art.id)) {
+      badgeHtml = `<span class="lock-badge free">🌟 免費開放</span>`;
+    } else if (unlocked) {
+      badgeHtml = `<span class="lock-badge unlocked">${t('unlocked')}</span>`;
+    } else if (!u.freeTrialUsed) {
+      badgeHtml = `<span class="lock-badge free">${t('freeTrialBadge')}</span>`;
+    } else {
+      badgeHtml = `<span class="lock-badge">🔒</span>`;
+    }
+    const title = art.title || art.en || art.zh;
+    const catLabels = (art.cats || []).map(c => catLabelsMap[c] || c).join(' · ');
+    return `
+      <div class="art-card ${isCurrent ? 'active' : ''}" data-id="${escapeHtml(art.id)}">
+        ${badgeHtml}
+        <img src="${getThumbDataUrl(art)}" alt="${escapeHtml(title)}">
+        <div class="art-title">${escapeHtml(title)}</div>
+        <div class="art-meta">${escapeHtml(catLabels)}</div>
+      </div>
+    `;
+  }).join('');
+
+  strip.querySelectorAll('.art-card').forEach(card => {
+    card.onclick = () => {
+      const target = getAllArtworks().find(a => a.id === card.dataset.id);
+      if (target) loadArtwork(target);
+    };
+  });
+}
+
+function renderMemberGallery() {
+  document.getElementById('mgHeading').textContent = t('mgHeading');
+  document.getElementById('mgSubheading').textContent = t('mgSubheading');
+  document.getElementById('btnMgPublishCanvas').textContent = t('mgPublishCanvas');
+  document.getElementById('btnMgUploadArt').textContent = t('mgUploadArt');
+
+  const grid = document.getElementById('memberGalleryGrid');
+  const showcaseList = getShowcaseList();
+  if (!showcaseList.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--muted)">No artworks published yet. Paid members can share the first creation!</div>`;
+    return;
+  }
+
+  grid.innerHTML = showcaseList.map(item => {
+    const liked = isShowcaseLiked(item);
+    return `
+      <div class="mg-card">
+        <img src="${item.imageDataUrl}" alt="${escapeHtml(item.title)}">
+        <div class="mg-body">
+          <div style="font-weight:700;font-size:14px">${escapeHtml(item.title)}</div>
+          <div style="font-size:12px;color:var(--muted)">${escapeHtml(item.author)} · ${escapeHtml(item.category || 'Art')}</div>
+          <div class="mg-footer">
+            <span style="font-size:11px;color:var(--muted)">${escapeHtml(item.createdAt || '')}</span>
+            <button class="${liked ? 'pri' : 'sec'}" style="padding:4px 10px;font-size:12px" data-like-id="${item.id}">
+              ${liked ? '❤️' : '🤍'} ${item.likes || 0}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  grid.querySelectorAll('[data-like-id]').forEach(btn => {
+    btn.onclick = () => {
+      const target = getShowcaseList().find(x => x.id === btn.dataset.likeId);
+      if (!target) return;
+      const wasLiked = isShowcaseLiked(target);
+      if (wasLiked) {
+        showcaseLikedIds = showcaseLikedIds.filter(id => id !== target.id);
+        target.likes = Math.max(0, (target.likes || 1) - 1);
+      } else {
+        if (!showcaseLikedIds.includes(target.id)) showcaseLikedIds.push(target.id);
+        target.likes = (target.likes || 0) + 1;
+      }
+      target.likedBy = wasLiked ? [] : [currentEmail];
+      saveJSON(STORAGE_KEYS.SHOWCASE_LIKED, showcaseLikedIds);
+      // Mirror into the local copy if this browser has one.
+      const local = showcaseDB.find(x => x.id === target.id);
+      if (local && local !== target) {
+        local.likes = target.likes;
+        local.likedBy = target.likedBy.slice();
+      }
+      saveJSON(STORAGE_KEYS.SHOWCASE, showcaseDB);
+      // Shared works: update the likes counter in Supabase (anon may
+      // only change that column). Failure is silent; local state stands.
+      if (remoteShowcase.some(x => x.id === target.id)) {
+        fetch(DOODLEFUN_SUPABASE_URL + '/rest/v1/shared_artworks?id=eq.'
+            + encodeURIComponent(target.id), {
+          method: 'PATCH',
+          headers: showcaseHeaders({
+            'Content-Type': 'application/json',
+            Prefer: 'return=minimal'
+          }),
+          body: JSON.stringify({ likes: target.likes })
+        }).catch(() => {});
+      }
+      renderMemberGallery();
+    };
+  });
+}
+
+function renderToolsAndPalette() {
+  const paid = isPaidMember();
+  const paidTagHtml = paid ? '' : `<span class="paid-pill">${t('paidBadge')}</span>`;
+
+  document.getElementById('lblTools').textContent = t('lblTools');
+  document.getElementById('lblFx').textContent = t('lblFx');
+  document.getElementById('lblSize').textContent = t('lblSize');
+  document.getElementById('lblPalette').textContent = t('lblPalette');
+  document.getElementById('lblActions').textContent = t('lblActions');
+
+  document.getElementById('btnUndo').textContent = t('undo');
+  document.getElementById('btnRedo').textContent = t('redo');
+  document.getElementById('btnZoomIn').textContent = t('zoomIn');
+  document.getElementById('btnZoomOut').textContent = t('zoomOut');
+  document.getElementById('btnZoomReset').textContent = t('zoomReset');
+  document.getElementById('btnClear').textContent = t('clear');
+  document.getElementById('btnDownload').innerHTML = `${t('download')}${paidTagHtml}`;
+  document.getElementById('btnPrintColored').textContent = t('printColored');
+  document.getElementById('btnPrintBlank').textContent = t('printBlank');
+  // Share is available to free members once (1 free gallery upload), so no paid-only badge
+  document.getElementById('btnShare').innerHTML = t('share');
+
+  const toolsMap = t('tools');
+  const toolDefs = [
+    { id: 'fill', ico: '🪣', label: toolsMap.fill },
+    { id: 'brush', ico: '🖌️', label: toolsMap.brush },
+    { id: 'erase', ico: '🧽', label: toolsMap.erase },
+    { id: 'pan', ico: '✋', label: toolsMap.pan }
+  ];
+  const toolGrid = document.getElementById('toolGrid');
+  toolGrid.innerHTML = toolDefs.map(td =>
+    `<button class="tool-btn ${state.tool === td.id ? 'active' : ''}" data-tool="${td.id}">
+      <span class="ico">${td.ico}</span><span>${td.label}</span>
+    </button>`
+  ).join('');
+  toolGrid.querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => {
+      state.tool = btn.dataset.tool;
+      paintCanvas.style.touchAction = state.tool === 'pan' ? 'auto' : 'none';
+      renderToolsAndPalette();
+    };
+  });
+
+  // Special Brush Effects
+  const fxMap = t('fx');
+  const fxDefs = ['standard', 'watercolor', 'crayon', 'glitter', 'neon'];
+  const fxGrid = document.getElementById('fxGrid');
+  fxGrid.innerHTML = fxDefs.map(fx =>
+    `<button class="fx-btn ${state.brushFx === fx ? 'active' : ''}" data-fx="${fx}">${fxMap[fx]}</button>`
+  ).join('');
+  fxGrid.querySelectorAll('button').forEach(btn => {
+    btn.onclick = () => {
+      state.brushFx = btn.dataset.fx;
+      if (state.tool !== 'brush') state.tool = 'brush';
+      renderToolsAndPalette();
+    };
+  });
+
+  // Palette
+  const pGrid = document.getElementById('paletteGrid');
+  pGrid.innerHTML = PALETTE.map(c =>
+    `<div class="swatch ${state.color.toLowerCase() === c.toLowerCase() ? 'active' : ''}" style="background:${c}" data-c="${c}"></div>`
+  ).join('');
+  pGrid.querySelectorAll('.swatch').forEach(sw => {
+    sw.onclick = () => {
+      state.color = sw.dataset.c;
+      document.getElementById('colorPicker').value = state.color;
+      if (state.tool === 'erase' || state.tool === 'pan') state.tool = 'fill';
+      renderToolsAndPalette();
+    };
+  });
+}
+
+function updateLockOverlay() {
+  const u = getCurrentUser();
+  const art = state.currentArt;
+  if (!art) return;
+
+  const unlocked = isArtUnlocked(art.id);
+  const overlay = document.getElementById('lockOverlay');
+  const accessBadge = document.getElementById('artAccessBadge');
+
+  if (unlocked) {
+    overlay.classList.remove('show');
+    accessBadge.textContent = publicFreeArtIds.includes(art.id) ? '🌟 免費開放' : t('unlocked');
+    accessBadge.className = 'lock-badge free';
+  } else {
+    overlay.classList.add('show');
+    accessBadge.textContent = t('locked');
+    accessBadge.className = 'lock-badge';
+    document.getElementById('lockTitle').textContent = t('lockTitle');
+    document.getElementById('lockDesc').textContent = t('lockDesc');
+
+    const btnFree = document.getElementById('btnUseFreeTrial');
+    if (!u.freeTrialUsed) {
+      btnFree.style.display = 'inline-block';
+      btnFree.textContent = t('useFree');
+    } else if (u.credits > 0) {
+      btnFree.style.display = 'inline-block';
+      btnFree.textContent = `${t('useCredit')} (${u.credits})`;
+    } else {
+      btnFree.style.display = 'none';
+    }
+    document.getElementById('btnUnlockPaid').textContent = t('buyMore');
+  }
+}
+
+// ============================================================================
+// 7. LOAD ARTWORK, AUTO-SAVE & ZOOM
+// ============================================================================
+async function loadArtwork(art) {
+  state.currentArt = art;
+  state.undoStack = [];
+  state.redoStack = [];
+
+  const title = art.title || art.en || art.zh;
+  const catLabelsMap = t('cats');
+  const catLabels = (art.cats || []).map(c => catLabelsMap[c] || c).join(' / ');
+  document.getElementById('currentArtTitle').textContent = title;
+  document.getElementById('currentArtTag').textContent = catLabels;
+
+  pCtx.fillStyle = '#ffffff';
+  pCtx.fillRect(0, 0, 1000, 1000);
+  lCtx.clearRect(0, 0, 1000, 1000);
+
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  await new Promise(resolve => {
+    img.onload = resolve;
+    img.onerror = resolve;
+    img.src = getThumbDataUrl(art);
+  });
+
+  if (art.dataUrl) {
+    const tmp = document.createElement('canvas');
+    tmp.width = tmp.height = 1000;
+    const tc = tmp.getContext('2d');
+    tc.fillStyle = '#ffffff';
+    tc.fillRect(0, 0, 1000, 1000);
+    tc.drawImage(img, 0, 0, 1000, 1000);
+    const imgData = tc.getImageData(0, 0, 1000, 1000);
+    const d = imgData.data;
+    for (let i = 0; i < d.length; i += 4) {
+      const lum = (d[i] + d[i + 1] + d[i + 2]) / 3;
+      const alpha = lum < 210 ? Math.min(255, (255 - lum) * 1.4) : 0;
+      d[i] = d[i + 1] = d[i + 2] = 0;
+      d[i + 3] = alpha;
+    }
+    lCtx.putImageData(imgData, 0, 0);
+  } else {
+    lCtx.drawImage(img, 0, 0, 1000, 1000);
+  }
+
+  const linePixels = lCtx.getImageData(0, 0, 1000, 1000).data;
+  state.lineMask = new Uint8Array(1000000);
+  for (let i = 0; i < 1000000; i++) {
+    state.lineMask[i] = linePixels[i * 4 + 3] > 110 ? 1 : 0;
+  }
+
+  const saveKey = `df1208_prog_${currentEmail}_${art.id}`;
+  try {
+    const savedDataUrl = localStorage.getItem(saveKey);
+    if (savedDataUrl) {
+      const savedImg = new Image();
+      await new Promise(r => { savedImg.onload = r; savedImg.onerror = r; savedImg.src = savedDataUrl; });
+      pCtx.drawImage(savedImg, 0, 0, 1000, 1000);
+    }
+  } catch (e) {}
+
+  setZoom(1);
+  renderCategoriesAndGallery();
+  updateLockOverlay();
+}
+
+let autoSaveTimer = null;
+function triggerAutoSave() {
+  if (!state.currentArt) return;
+  const statusEl = document.getElementById('autosaveStatus');
+  statusEl.textContent = t('autosaving');
+  clearTimeout(autoSaveTimer);
+  autoSaveTimer = setTimeout(() => {
+    try {
+      const saveKey = `df1208_prog_${currentEmail}_${state.currentArt.id}`;
+      localStorage.setItem(saveKey, paintCanvas.toDataURL('image/png'));
+      statusEl.textContent = t('autosaved');
+    } catch (e) {
+      statusEl.textContent = t('autosaveReady');
+    }
+  }, 450);
+}
+
+function setZoom(newZoom) {
+  state.zoom = Math.min(3.5, Math.max(0.6, newZoom));
+  const vp = document.getElementById('stageViewport');
+  const baseSize = Math.min(vp.clientWidth - 24, vp.clientHeight - 24, 680);
+  const finalSize = Math.max(240, Math.round(baseSize * state.zoom));
+  const wrap = document.getElementById('canvasWrapper');
+  wrap.style.width = finalSize + 'px';
+  wrap.style.height = finalSize + 'px';
+  document.getElementById('zoomLabel').textContent = `Zoom: ${Math.round(state.zoom * 100)}%`;
+}
+
+// ============================================================================
+// 8. DRAWING, FLOOD FILL, SPECIAL BRUSHES & HISTORY
+// ============================================================================
+function pushUndoSnapshot() {
+  state.undoStack.push(pCtx.getImageData(0, 0, 1000, 1000));
+  if (state.undoStack.length > 25) state.undoStack.shift();
+  state.redoStack = [];
+}
+
+function undoAction() {
+  if (!state.undoStack.length) return;
+  state.redoStack.push(pCtx.getImageData(0, 0, 1000, 1000));
+  pCtx.putImageData(state.undoStack.pop(), 0, 0);
+  triggerAutoSave();
+}
+
+function redoAction() {
+  if (!state.redoStack.length) return;
+  state.undoStack.push(pCtx.getImageData(0, 0, 1000, 1000));
+  pCtx.putImageData(state.redoStack.pop(), 0, 0);
+  triggerAutoSave();
+}
+
+function hexToRgb(hex) {
+  const clean = hex.replace('#', '');
+  return [
+    parseInt(clean.substring(0, 2), 16),
+    parseInt(clean.substring(2, 4), 16),
+    parseInt(clean.substring(4, 6), 16)
+  ];
+}
+
+function floodFill(startX, startY) {
+  if (!state.lineMask) return false;
+  const idx0 = startY * 1000 + startX;
+  if (state.lineMask[idx0]) return false;
+
+  const imgData = pCtx.getImageData(0, 0, 1000, 1000);
+  const d = imgData.data;
+  const p0 = idx0 * 4;
+  const sr = d[p0], sg = d[p0 + 1], sb = d[p0 + 2];
+  const [tr, tg, tb] = hexToRgb(state.color);
+
+  if (Math.abs(sr - tr) + Math.abs(sg - tg) + Math.abs(sb - tb) < 8) return false;
+
+  const visited = new Uint8Array(1000000);
+  const stack = [idx0];
+  visited[idx0] = 1;
+
+  while (stack.length > 0) {
+    const idx = stack.pop();
+    const p = idx * 4;
+    d[p] = tr; d[p + 1] = tg; d[p + 2] = tb; d[p + 3] = 255;
+
+    const x = idx % 1000;
+    const neighbors = [
+      x > 0 ? idx - 1 : -1,
+      x < 999 ? idx + 1 : -1,
+      idx >= 1000 ? idx - 1000 : -1,
+      idx < 999000 ? idx + 1000 : -1
+    ];
+    for (let i = 0; i < 4; i++) {
+      const n = neighbors[i];
+      if (n >= 0 && !visited[n] && !state.lineMask[n]) {
+        const np = n * 4;
+        if (Math.abs(d[np] - sr) + Math.abs(d[np + 1] - sg) + Math.abs(d[np + 2] - sb) < 42) {
+          visited[n] = 1;
+          stack.push(n);
+        }
+      }
+    }
+  }
+  pCtx.putImageData(imgData, 0, 0);
+  return true;
+}
+
+function drawBrushSegment(x1, y1, x2, y2) {
+  pCtx.save();
+  if (state.tool === 'erase') {
+    pCtx.globalAlpha = 1;
+    pCtx.strokeStyle = '#ffffff';
+    pCtx.lineWidth = state.size * 1.4;
+    pCtx.lineCap = 'round';
+    pCtx.lineJoin = 'round';
+    pCtx.beginPath();
+    pCtx.moveTo(x1, y1);
+    pCtx.lineTo(x2, y2);
+    pCtx.stroke();
+    pCtx.restore();
+    return;
+  }
+
+  const fx = state.brushFx;
+  const col = state.color;
+  const sz = state.size;
+
+  if (fx === 'standard') {
+    pCtx.globalAlpha = 1;
+    pCtx.strokeStyle = col;
+    pCtx.lineWidth = sz;
+    pCtx.lineCap = 'round';
+    pCtx.lineJoin = 'round';
+    pCtx.beginPath();
+    pCtx.moveTo(x1, y1);
+    pCtx.lineTo(x2, y2);
+    pCtx.stroke();
+  } else if (fx === 'watercolor') {
+    pCtx.globalAlpha = 0.14;
+    pCtx.strokeStyle = col;
+    pCtx.shadowColor = col;
+    pCtx.shadowBlur = sz * 0.6;
+    pCtx.lineWidth = sz * 1.4;
+    pCtx.lineCap = 'round';
+    pCtx.beginPath();
+    pCtx.moveTo(x1, y1);
+    pCtx.lineTo(x2, y2);
+    pCtx.stroke();
+  } else if (fx === 'crayon') {
+    pCtx.fillStyle = col;
+    const dist = Math.hypot(x2 - x1, y2 - y1);
+    const steps = Math.max(1, Math.ceil(dist / 2));
+    for (let s = 0; s <= steps; s++) {
+      const cx = x1 + (x2 - x1) * (s / steps);
+      const cy = y1 + (y2 - y1) * (s / steps);
+      for (let k = 0; k < 14; k++) {
+        const rx = cx + (Math.random() - 0.5) * sz;
+        const ry = cy + (Math.random() - 0.5) * sz;
+        pCtx.globalAlpha = 0.35 + Math.random() * 0.45;
+        pCtx.fillRect(rx, ry, 2.2, 2.2);
+      }
+    }
+  } else if (fx === 'glitter') {
+    pCtx.globalAlpha = 0.85;
+    pCtx.strokeStyle = col;
+    pCtx.lineWidth = sz * 0.8;
+    pCtx.lineCap = 'round';
+    pCtx.beginPath();
+    pCtx.moveTo(x1, y1);
+    pCtx.lineTo(x2, y2);
+    pCtx.stroke();
+    for (let i = 0; i < 6; i++) {
+      const sx = x2 + (Math.random() - 0.5) * sz * 1.8;
+      const sy = y2 + (Math.random() - 0.5) * sz * 1.8;
+      pCtx.fillStyle = i % 2 === 0 ? '#ffffff' : '#fef08a';
+      pCtx.beginPath();
+      pCtx.arc(sx, sy, 1.5 + Math.random() * 2.2, 0, Math.PI * 2);
+      pCtx.fill();
+    }
+  } else if (fx === 'neon') {
+    pCtx.globalAlpha = 0.65;
+    pCtx.strokeStyle = col;
+    pCtx.shadowColor = col;
+    pCtx.shadowBlur = sz * 1.1;
+    pCtx.lineWidth = sz;
+    pCtx.lineCap = 'round';
+    pCtx.beginPath();
+    pCtx.moveTo(x1, y1);
+    pCtx.lineTo(x2, y2);
+    pCtx.stroke();
+  }
+  pCtx.restore();
+}
+
+function getCanvasCoords(e) {
+  const rect = paintCanvas.getBoundingClientRect();
+  const x = Math.floor((e.clientX - rect.left) * 1000 / rect.width);
+  const y = Math.floor((e.clientY - rect.top) * 1000 / rect.height);
+  return [Math.max(0, Math.min(999, x)), Math.max(0, Math.min(999, y))];
+}
+
+let isDrawing = false;
+let lastPt = null;
+
+paintCanvas.addEventListener('pointerdown', e => {
+  if (!state.currentArt || state.tool === 'pan') return;
+  if (!isArtUnlocked(state.currentArt.id)) {
+    updateLockOverlay();
+    return;
+  }
+  const [x, y] = getCanvasCoords(e);
+  pushUndoSnapshot();
+
+  if (state.tool === 'fill') {
+    const filled = floodFill(x, y);
+    if (filled) triggerAutoSave();
+    else state.undoStack.pop();
+    return;
+  }
+
+  isDrawing = true;
+  lastPt = [x, y];
+  paintCanvas.setPointerCapture(e.pointerId);
+  drawBrushSegment(x, y, x, y);
+});
+
+paintCanvas.addEventListener('pointermove', e => {
+  if (!isDrawing) return;
+  const [x, y] = getCanvasCoords(e);
+  drawBrushSegment(lastPt[0], lastPt[1], x, y);
+  lastPt = [x, y];
+});
+
+paintCanvas.addEventListener('pointerup', () => {
+  if (isDrawing) {
+    isDrawing = false;
+    triggerAutoSave();
+  }
+});
+
+// ============================================================================
+// 9. PAID-MEMBER-ONLY EXPORT: HIGH-RES PNG DOWNLOAD & PUBLISH/SHARE ARTWORK
+// ============================================================================
+function getCompositedDataUrl(includePaint = true) {
+  const out = document.createElement('canvas');
+  out.width = out.height = 1000;
+  const ctx = out.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, 1000, 1000);
+  if (includePaint) ctx.drawImage(paintCanvas, 0, 0);
+  ctx.drawImage(lineCanvas, 0, 0);
+  return out.toDataURL('image/png');
+}
+
+function downloadPng() {
+  if (!state.currentArt) return;
+  if (!isPaidMember()) {
+    showToast(t('paidOnlyDownload'));
+    openPricingModal();
+    return;
+  }
+  if (!isArtUnlocked(state.currentArt.id)) {
+    showToast('Please unlock this coloring page first!');
+    return;
+  }
+  const url = getCompositedDataUrl(true);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `doodlefun1208-${state.currentArt.id}.png`;
+  a.click();
+  showToast('✅ High-resolution PNG downloaded!');
+}
+
+function printArtwork(includePaint) {
+  if (!state.currentArt) return;
+  if (!isArtUnlocked(state.currentArt.id)) {
+    showToast('Please unlock this coloring page before printing!');
+    return;
+  }
+  const url = getCompositedDataUrl(includePaint);
+  const img = document.getElementById('printImg');
+  img.onload = () => window.print();
+  img.src = url;
+}
+
+// Random artwork title, picked by the site when publishing.
+function randomArtworkTitle() {
+  const words = {
+    'zh-TW': [['星光','彩虹','夢幻','閃亮','快樂','溫暖','神秘','繽紛','月光','陽光','櫻花','海洋'],['小夢想','花園','冒險','派對','故事','樂園','之旅','魔法','小宇宙','微笑','祕密基地','嘉年華']],
+    'en': [['Starlight','Rainbow','Dreamy','Sparkly','Happy','Cozy','Magical','Colorful','Moonlit','Sunny','Blossom','Ocean'],['Dream','Garden','Adventure','Party','Story','Wonderland','Journey','Magic','Universe','Smile','Hideaway','Carnival']],
+    'es': [['Estrella','Arcoíris','Soñador','Brillante','Feliz','Mágico','Colorido','Lunar','Solar','Floral'],['Sueño','Jardín','Aventura','Fiesta','Historia','Maravilla','Viaje','Magia','Universo','Sonrisa']],
+    'ja': [['星空','虹色','夢の','きらきら','ハッピー','魔法の','カラフル','月明かり','桜色','海の'],['ドリーム','ガーデン','冒険','パーティー','物語','ワンダーランド','旅','マジック','宇宙','笑顔']],
+    'ko': [['별빛','무지개','꿈꾸는','반짝이는','행복한','마법의','알록달록','달빛','햇살','꽃향기'],['꿈','정원','모험','파티','이야기','원더랜드','여행','마법','우주','미소']]
+  };
+  const [a, b] = words[currentLang] || words['en'];
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  return pick(a) + (currentLang === 'en' || currentLang === 'es' ? ' ' : '') + pick(b);
+}
+
+function openPublishArtworkModal(mode = 'canvas') {
+  const u = getCurrentUser();
+  if (!u) {
+    showToast('Please sign in first!');
+    openMemberModal();
+    return;
+  }
+
+  const paid = isPaidMember(u);
+  const freeUploadsLeft = Math.max(0, 1 - (u.galleryUploadCount || 0));
+
+  // Free members may upload only 1 personal doodle image
+  if (!paid) {
+    if (freeUploadsLeft <= 0) {
+      showToast(t('paidOnlyShare'));
+      openPricingModal();
+      return;
+    }
+    // Force free members into upload mode (their own doodle image)
+    mode = 'upload';
+  }
+
+  const defaultTitle = randomArtworkTitle();
+  const defaultAuthor = u.email.split('@')[0] + (paid ? (u.plan === 'annual' ? ' (VIP)' : ' (Member)') : ' (Free)');
+  const previewUrl = mode === 'canvas' ? getCompositedDataUrl(true) : '';
+
+  const freeNotice = !paid ? `
+    <div style="background:var(--primary-soft);border:1px solid var(--primary);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px">
+      🎁 <strong>Free Member Perk:</strong> You can upload <strong>1</strong> of your own doodle images to the Member Gallery.
+      <br>Remaining free uploads: <strong>${freeUploadsLeft}</strong>
+    </div>
+  ` : '';
+
+  openModal(`
+    <div class="modal-header">
+      <h2>${t('pubModalTitle')}</h2>
+      <button data-close-modal>✕</button>
+    </div>
+    ${freeNotice}
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      ${paid ? `<button class="${mode === 'canvas' ? 'pri' : 'sec'}" id="tabPubCanvas">${t('pubCanvasTab')}</button>` : ''}
+      <button class="${mode === 'upload' ? 'pri' : 'sec'}" id="tabPubUpload">${t('pubUploadTab')}</button>
+    </div>
+
+    ${mode === 'canvas' && paid ? `
+      <div style="text-align:center;background:#fff;border:1px solid var(--border);border-radius:12px;padding:8px;margin-bottom:12px">
+        <img src="${previewUrl}" style="max-height:220px;object-fit:contain">
+      </div>
+    ` : `
+      <div class="form-row">
+        <label>${t('pubUploadTab')}</label>
+        <input type="file" id="pubFile" accept="image/png,image/jpeg,image/webp">
+        <p style="font-size:11px;color:var(--muted);margin:4px 0 0">Upload your own colored doodle / artwork (PNG / JPG / WEBP)</p>
+      </div>
+    `}
+
+    <div class="form-row">
+      <label>${t('pubTitleLabel')}</label>
+      <div style="display:flex;gap:8px">
+        <input id="pubTitle" value="${escapeHtml(defaultTitle)}" style="flex:1">
+        <button class="sec" id="btnRandomTitle" type="button" title="Random title">🎲</button>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="form-row">
+        <label>${t('pubAuthorLabel')}</label>
+        <input id="pubAuthor" value="${escapeHtml(defaultAuthor)}">
+      </div>
+      <div class="form-row">
+        <label>${t('pubTagLabel')}</label>
+        <select id="pubCat">
+          <option value="Mandala">Mandala</option>
+          <option value="Holidays">Holidays</option>
+          <option value="Kids">Kids</option>
+          <option value="Adult">Adult</option>
+        </select>
+      </div>
+    </div>
+    <button class="pri" id="btnSubmitPublish" style="width:100%;padding:11px;font-size:14px;margin-top:6px">
+      ${t('pubSubmitBtn')}
+    </button>
+  `);
+
+  if (paid) {
+    const tabCanvas = document.getElementById('tabPubCanvas');
+    if (tabCanvas) tabCanvas.onclick = () => openPublishArtworkModal('canvas');
+  }
+  document.getElementById('tabPubUpload').onclick = () => openPublishArtworkModal('upload');
+  document.getElementById('btnRandomTitle').onclick = () => {
+    document.getElementById('pubTitle').value = randomArtworkTitle();
+  };
+
+  document.getElementById('btnSubmitPublish').onclick = () => {
+    const title = document.getElementById('pubTitle').value.trim() || randomArtworkTitle();
+    const author = document.getElementById('pubAuthor').value.trim() || u.email.split('@')[0];
+    const category = document.getElementById('pubCat').value;
+
+    const finalize = (dataUrl) => {
+      const newShowcaseItem = {
+        id: 'show_' + Date.now(),
+        title,
+        author,
+        category,
+        likes: 1,
+        likedBy: [currentEmail],
+        createdAt: new Date().toISOString().slice(0, 10),
+        imageDataUrl: dataUrl,
+        isFreeUpload: !paid
+      };
+      showcaseDB.unshift(newShowcaseItem);
+      saveJSON(STORAGE_KEYS.SHOWCASE, showcaseDB);
+      if (!showcaseLikedIds.includes(newShowcaseItem.id)) {
+        showcaseLikedIds.push(newShowcaseItem.id);
+        saveJSON(STORAGE_KEYS.SHOWCASE_LIKED, showcaseLikedIds);
+      }
+      // Share with all visitors via Supabase. If this fails (offline,
+      // table not created yet), the local copy stays and
+      // loadRemoteShowcase() migrates it on the next visit.
+      pushShowcaseToRemote(newShowcaseItem).then(ok => {
+        if (ok && !remoteShowcase.some(x => x.id === newShowcaseItem.id)) {
+          remoteShowcase.unshift(Object.assign({}, newShowcaseItem));
+          if (state.category === 'gallery') renderMemberGallery();
+        }
+      });
+
+      // Consume the free upload quota for non-paid members
+      if (!paid) {
+        u.galleryUploadCount = (u.galleryUploadCount || 0) + 1;
+        saveUsers();
+      }
+
+      closeModal();
+      state.category = 'gallery';
+      renderCategoriesAndGallery();
+      showToast(paid ? '🎉 Published to Member Gallery!' : '🎉 Your free doodle has been published to the Member Gallery!');
+    };
+
+    if (mode === 'canvas' && paid) {
+      finalize(previewUrl);
+    } else {
+      const f = document.getElementById('pubFile') && document.getElementById('pubFile').files[0];
+      if (!f) { showToast('Please select an image file first!'); return; }
+      const reader = new FileReader();
+      reader.onload = ev => finalize(ev.target.result);
+      reader.readAsDataURL(f);
+    }
+  };
+}
+
+// ============================================================================
+// 10. UNLOCK FLOW (1 Account = 1 Free Trial OR Paid Credits)
+// ============================================================================
+function handleUnlockCurrentArt() {
+  const u = getCurrentUser();
+  const art = state.currentArt;
+  if (!art || isArtUnlocked(art.id)) return;
+
+  if (!u.freeTrialUsed) {
+    u.freeTrialUsed = true;
+    u.unlockedIds.push(art.id);
+    saveUsers();
+    renderHeaderAndBadges();
+    renderCategoriesAndGallery();
+    updateLockOverlay();
+    showToast('🎉 Unlocked using your 1 Free Trial page!');
+  } else if (u.credits > 0) {
+    u.credits -= 1;
+    u.unlockedIds.push(art.id);
+    saveUsers();
+    renderHeaderAndBadges();
+    renderCategoriesAndGallery();
+    updateLockOverlay();
+    showToast('✨ Unlocked using 1 page credit!');
+  } else {
+    openPricingModal();
+  }
+}
+
+// ============================================================================
+// 11. MODALS: PRICING & CHECKOUT (APPLE PAY + CREDIT CARD), MEMBER CENTER, ADMIN
+// ============================================================================
+function openModal(html) {
+  const box = document.getElementById('modalBox');
+  box.innerHTML = html;
+  document.getElementById('modalBackdrop').classList.add('show');
+  box.querySelectorAll('[data-close-modal]').forEach(b => b.onclick = closeModal);
+}
+function closeModal() {
+  if (typeof stopTiktokQrPolling === 'function') stopTiktokQrPolling();
+  document.getElementById('modalBackdrop').classList.remove('show');
+}
+
+function openPricingModal() {
+  const u = getCurrentUser();
+  const isAnnual = u.plan === 'annual';
+
+  const subCardsHtml = SUBSCRIPTION_PLANS.map(p => `
+    <div class="plan-card ${p.highlight ? 'highlight' : ''}">
+      <div>
+        <span style="font-size:11px;font-weight:700;color:var(--primary)">${p.badge}</span>
+        <h3 style="margin:4px 0">${p.name}</h3>
+        <div class="plan-price">US$${p.price.toFixed(p.price % 1 === 0 ? 0 : 2)}</div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:12px">${p.period}</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <button class="apple-pay-btn" data-buy="${p.id}" data-method="Apple Pay"> Pay</button>
+        <button class="pri" data-buy="${p.id}" data-method="Credit Card">💳 Card</button>
+      </div>
+    </div>
+  `).join('');
+
+  const rowsHtml = NON_MEMBER_TIERS.map(tier => `
+    <tr>
+      <td><strong>${tier.name}</strong></td>
+      <td>${tier.pages} ${tier.pages === 1 ? 'page' : 'pages'}</td>
+      <td><strong>US$${tier.price}</strong></td>
+      <td style="white-space:nowrap">
+        <button class="apple-pay-btn" style="padding:4px 8px;font-size:12px" data-buy="${tier.id}" data-method="Apple Pay"> Pay</button>
+        <button class="pri" style="padding:4px 8px;font-size:12px" data-buy="${tier.id}" data-method="Credit Card">💳 Card</button>
+      </td>
+    </tr>
+  `).join('');
+
+  openModal(`
+    <div class="modal-header">
+      <h2>${t('pricingModalTitle')}</h2>
+      <button data-close-modal>✕</button>
+    </div>
+
+    <div style="background:var(--surface-2);padding:10px 12px;border-radius:10px;margin-bottom:14px;font-size:13px">
+      🎁 ${t('freeTrialNotice')}
+    </div>
+
+    <div class="pricing-grid">${subCardsHtml}</div>
+
+    ${isAnnual ? `
+      <div style="border:2px solid var(--accent);border-radius:12px;padding:12px;margin-bottom:14px;background:var(--surface-2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <strong>👑 Annual VIP Exclusive: One-Time 100 Coloring Pages Mega Pack</strong>
+          <div style="font-size:12px;color:var(--muted)">Add 100 permanent coloring page credits to your account</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="apple-pay-btn" data-buy="vip_100" data-method="Apple Pay"> Pay (US$80)</button>
+          <button class="pri" data-buy="vip_100" data-method="Credit Card">💳 Card (US$80)</button>
+        </div>
+      </div>
+    ` : ''}
+
+    <h3 style="margin:10px 0 6px;font-size:15px">${t('nonMemberHeading')}</h3>
+    <div style="overflow-x:auto">
+      <table class="tier-table">
+        <thead>
+          <tr>
+            <th>Package Tier</th>
+            <th>Page Credits</th>
+            <th>Price (USD)</th>
+            <th>Checkout (Apple Pay / Card)</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+  `);
+
+  document.getElementById('modalBox').querySelectorAll('[data-buy]').forEach(btn => {
+    btn.onclick = () => processCheckout(btn.dataset.buy, btn.dataset.method);
+  });
+}
+
+function processCheckout(planId, method) {
+  let item = SUBSCRIPTION_PLANS.find(p => p.id === planId)
+    || NON_MEMBER_TIERS.find(t => t.id === planId);
+
+  if (planId === 'vip_100') {
+    item = { id: 'vip_100', name: 'Annual VIP 100-Page Mega Pack', pages: 100, price: 80, type: 'pack' };
+  }
+  if (!item) return;
+
+  const title = item.name;
+  const creditsToAdd = item.credits || item.pages || 0;
+  const externalUrl = method === 'Apple Pay'
+    ? (paymentConfig.applePayLink || paymentConfig.stripeLink)
+    : paymentConfig.stripeLink;
+
+  openModal(`
+    <div class="modal-header">
+      <h2>${method === 'Apple Pay' ? ' Apple Pay Express Checkout' : '💳 Credit Card Checkout (Stripe)'}</h2>
+      <button data-close-modal>✕</button>
+    </div>
+    <div style="padding:8px 0">
+      <p><strong>Selected Plan:</strong> ${escapeHtml(title)}</p>
+      <p><strong>Total Amount:</strong> <span style="font-size:20px;color:var(--primary);font-weight:800">US$${item.price}</span></p>
+      <p><strong>Account Email:</strong> ${escapeHtml(displayAccountEmail(currentEmail))}</p>
+
+      ${externalUrl ? `
+        <div style="background:var(--primary-soft);padding:12px;border-radius:10px;margin:12px 0">
+          <p style="margin:0 0 8px;font-size:13px">Live payment gateway linked! Click below to proceed to official ${method} checkout:</p>
+          <a href="${escapeHtml(externalUrl)}" target="_blank" rel="noopener">
+            <button class="pri" style="width:100%">Proceed to ${method} Checkout ↗</button>
+          </a>
+        </div>
+      ` : ''}
+
+      <div style="border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:12px;background:var(--bg)">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:10px">
+          Interactive Test Mode Checkout (Click below to simulate instant payment and activate Paid Member benefits immediately):
+        </div>
+        <button class="pri" id="btnConfirmDemoPay" style="width:100%;padding:11px;font-size:15px">
+          ✅ Confirm US$${item.price} via ${method}
+        </button>
+      </div>
+    </div>
+  `);
+
+  document.getElementById('btnConfirmDemoPay').onclick = () => {
+    const u = getCurrentUser();
+    u.isPaidMember = true;
+    if (item.type === 'monthly') {
+      u.plan = 'monthly';
+      u.credits += 10;
+    } else if (item.type === 'annual') {
+      u.plan = 'annual';
+      u.credits += 9999;
+    } else {
+      u.credits += creditsToAdd;
+    }
+    saveUsers();
+
+    ordersDB.unshift({
+      orderId: 'DF' + Date.now().toString().slice(-6),
+      email: currentEmail,
+      planTitle: title,
+      amount: item.price,
+      method,
+      creditsAdded: item.type === 'annual' ? 'Unlimited' : creditsToAdd,
+      createdAt: new Date().toLocaleString()
+    });
+    saveJSON(STORAGE_KEYS.ORDERS, ordersDB);
+
+    closeModal();
+    renderHeaderAndBadges();
+    renderCategoriesAndGallery();
+    renderToolsAndPalette();
+    updateLockOverlay();
+    showToast(`🎉 Payment successful! Paid Member benefits & ${title} activated!`);
+  };
+}
+
+// Member Center Modal
+function openMemberModal() {
+  const u = getCurrentUser();
+  const paid = isPaidMember(u);
+  const myOrders = ordersDB.filter(o => o.email === currentEmail);
+
+  openModal(`
+    <div class="modal-header">
+      <h2>${t('memberModalTitle')}</h2>
+      <button data-close-modal>✕</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+      <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--bg)">
+        <h3 style="margin:0 0 10px;font-size:15px">📋 Membership Status</h3>
+        <p style="margin:4px 0"><strong>Email:</strong> ${escapeHtml(displayAccountEmail(u.email))}</p>
+        <p style="margin:4px 0"><strong>Member Role:</strong> ${paid ? '👑 Paid Member (Download & Share Unlocked)' : '🆓 Free Trial Account'}</p>
+        <p style="margin:4px 0"><strong>Plan Tier:</strong> ${u.plan === 'annual' ? '👑 Annual VIP ($99.99/yr)' : u.plan === 'monthly' ? '⭐ Monthly Member ($3.99/mo)' : paid ? '📦 Credit Pack Member' : 'Free Trial'}</p>
+        <p style="margin:4px 0"><strong>Free Trial Status:</strong> ${u.freeTrialUsed ? 'Used (0/1)' : '🎁 Available (1/1)'}</p>
+        <p style="margin:4px 0"><strong>Free Gallery Upload:</strong> ${paid ? 'Unlimited (Paid)' : ((u.galleryUploadCount || 0) >= 1 ? 'Used (0/1)' : '🎁 Available (1/1)')}</p>
+        <p style="margin:4px 0"><strong>Page Credits:</strong> ${u.plan === 'annual' ? 'Unlimited' : u.credits + ' pages'}</p>
+        <button class="pri" id="memberUpgradeBtn" style="width:100%;margin-top:10px">💎 Upgrade Plan / Buy Pages</button>
+      </div>
+
+      <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--bg)">
+        <h3 style="margin:0 0 10px;font-size:15px">🌐 One-Click Social Sign In</h3>
+        <div class="social-grid">
+          <button class="social-btn google" data-social="Google">G &nbsp;Google</button>
+          <button class="social-btn facebook" data-social="Facebook">f &nbsp;Facebook</button>
+          <button class="social-btn ig" data-social="Instagram">📸 &nbsp;Instagram</button>
+          <button class="social-btn tiktok" data-social="TikTok">🎵 &nbsp;TikTok</button>
+        </div>
+        <button class="sec" id="btnSocialSignOut" style="width:100%;margin:0 0 8px">↪ Sign Out</button>
+        <div style="text-align:center;font-size:11px;color:var(--muted);margin:8px 0">— OR Sign In with Email & Password —</div>
+        <div class="form-row">
+          <label>Email Address</label>
+          <input type="email" id="authEmail" placeholder="name@example.com">
+        </div>
+        <div class="form-row">
+          <label>Password</label>
+          <input type="password" id="authPass" placeholder="Create or enter password">
+        </div>
+        <button class="teal" id="btnAuthSubmit" style="width:100%">Sign In / Register (Get 1 Free Trial + 1 Gallery Upload)</button>
+        <div style="font-size:11px;color:var(--muted);margin-top:6px">
+          * Google / Facebook 經 Supabase 登入；TikTok / Instagram 經 Supabase Edge Function 登入（需先部署並填入金鑰）。Instagram 依 Meta 規定只限專業帳號。也可以按右上角「🔐 登入」用 QR Code 掃碼登入。
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:16px 0 8px;font-size:15px">🧾 My Order & Subscription History</h3>
+    ${myOrders.length ? `
+      <table class="tier-table">
+        <thead><tr><th>Order ID</th><th>Plan / Pack</th><th>Amount</th><th>Method</th><th>Date</th></tr></thead>
+        <tbody>
+          ${myOrders.map(o => `<tr><td>${o.orderId}</td><td>${escapeHtml(o.planTitle)}</td><td>US$${o.amount}</td><td>${o.method}</td><td>${o.createdAt}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    ` : `<p style="color:var(--muted);font-size:13px">No orders yet.</p>`}
+  `);
+
+  document.getElementById('memberUpgradeBtn').onclick = openPricingModal;
+
+  document.getElementById('modalBox').querySelectorAll('[data-social]').forEach(btn => {
+    btn.onclick = () => openSocialAuthorizeDialog(btn.dataset.social);
+  });
+  const signOutBtn = document.getElementById('btnSocialSignOut');
+  if (signOutBtn) signOutBtn.onclick = signOutDoodleFun;
+
+  document.getElementById('btnAuthSubmit').onclick = () => {
+    const email = document.getElementById('authEmail').value.trim().toLowerCase();
+    const pass = document.getElementById('authPass').value;
+    if (!email || !email.includes('@')) {
+      showToast('Please enter a valid email address!');
+      return;
+    }
+    if (!usersDB[email]) {
+      usersDB[email] = {
+        email,
+        password: pass,
+        plan: 'free',
+        isPaidMember: false,
+        freeTrialUsed: false,
+        credits: 0,
+        unlockedIds: [],
+        galleryUploadCount: 0,
+        createdAt: Date.now()
+      };
+      saveUsers();
+      showToast('🎉 Account created! 1 Free Trial page + 1 Gallery upload credited!');
+    } else {
+      if (usersDB[email].password && usersDB[email].password !== pass) {
+        showToast('❌ Incorrect password!');
+        return;
+      }
+      showToast(`👋 Welcome back, ${email}`);
+    }
+    currentEmail = email;
+    localStorage.setItem(STORAGE_KEYS.CURRENT_EMAIL, currentEmail);
+    closeModal();
+    renderHeaderAndBadges();
+    renderCategoriesAndGallery();
+    renderToolsAndPalette();
+    if (state.currentArt) loadArtwork(state.currentArt);
+  };
+}
+
+function openSocialAuthorizeDialog(provider) {
+  if (provider === 'Google') { startSupabaseSocialLogin('google'); return; }
+  if (provider === 'Facebook') { startSupabaseSocialLogin('facebook'); return; }
+  if (provider === 'Instagram') { startEdgeSocialLogin('instagram-oauth', 'Instagram'); return; }
+  if (provider === 'TikTok') { startEdgeSocialLogin('tiktok-oauth', 'TikTok'); return; }
+}
+
+
+// Admin Backend Modal (Custom Admin Account + SHA-256 Password)
+function openAdminModal() {
+  if (!adminCred) {
+    openModal(`
+      <div class="modal-header">
+        <h2>🛡️ First-Time Admin Account Setup</h2>
+        <button data-close-modal>✕</button>
+      </div>
+      <div style="background:var(--primary-soft);padding:10px 12px;border-radius:10px;margin-bottom:12px;font-size:13px">
+        🔒 For your security, default PIN codes have been disabled. Create your own <strong>Admin Email & Password</strong> (encrypted with SHA-256).
+      </div>
+      <div class="form-row">
+        <label>Your Admin Email</label>
+        <input type="email" id="setupAdminEmail" placeholder="owner@doodlefun1208.com">
+      </div>
+      <div class="form-row">
+        <label>Create Strong Admin Password (min. 6 characters)</label>
+        <input type="password" id="setupAdminPass" placeholder="Enter your private admin password">
+      </div>
+      <div class="form-row">
+        <label>Confirm Admin Password</label>
+        <input type="password" id="setupAdminPass2" placeholder="Re-enter password">
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;margin:10px 0;cursor:pointer">
+        <input type="checkbox" id="setupHideAdminBtn" style="width:auto">
+        Hide "Admin Backend" button from top bar (Open via <code>#admin</code> URL or <code>Ctrl+Shift+A</code>)
+      </label>
+      <button class="pri" id="btnCreateAdmin" style="width:100%;padding:11px">🔐 Save Admin Account & Enter Dashboard</button>
+    `);
+
+    document.getElementById('btnCreateAdmin').onclick = async () => {
+      const email = document.getElementById('setupAdminEmail').value.trim().toLowerCase();
+      const p1 = document.getElementById('setupAdminPass').value;
+      const p2 = document.getElementById('setupAdminPass2').value;
+      const hideBtn = document.getElementById('setupHideAdminBtn').checked;
+
+      if (!email || !email.includes('@')) {
+        showToast('Please enter a valid Admin Email!');
+        return;
+      }
+      if (p1.length < 6) {
+        showToast('Password must be at least 6 characters!');
+        return;
+      }
+      if (p1 !== p2) {
+        showToast('Passwords do not match!');
+        return;
+      }
+      const hash = await sha256Hex(email + ':' + p1);
+      adminCred = { email, passwordHash: hash, hideBtn };
+      saveJSON(STORAGE_KEYS.ADMIN_CRED, adminCred);
+      adminUnlocked = true;
+      applyAdminStealthVisibility();
+      showToast('✅ Admin account secured with SHA-256!');
+      openAdminModal();
+    };
+    return;
+  }
+
+  if (!adminUnlocked) {
+    openModal(`
+      <div class="modal-header">
+        <h2>🔐 doodlefun1208 Admin Sign In</h2>
+        <button data-close-modal>✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted)">Sign in with your registered Admin Email & Password:</p>
+      <div class="form-row">
+        <label>Admin Email</label>
+        <input type="email" id="loginAdminEmail" placeholder="Enter your admin email">
+      </div>
+      <div class="form-row">
+        <label>Admin Password</label>
+        <input type="password" id="loginAdminPass" placeholder="Enter your admin password">
+      </div>
+      <button class="pri" id="btnAdminLogin" style="width:100%;padding:10px">🔓 Sign In to Admin Dashboard</button>
+    `);
+
+    document.getElementById('btnAdminLogin').onclick = async () => {
+      const email = document.getElementById('loginAdminEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginAdminPass').value;
+      const hash = await sha256Hex(email + ':' + pass);
+      if (email === adminCred.email && hash === adminCred.passwordHash) {
+        adminUnlocked = true;
+        openAdminModal();
+      } else {
+        showToast('❌ Invalid Admin Email or Password!');
+      }
+    };
+    return;
+  }
+
+  const allUsers = Object.values(usersDB);
+  const totalRevenue = ordersDB.reduce((sum, o) => sum + Number(o.amount || 0), 0);
+  const vStats = getVisitorStatsSummary();
+
+  openModal(`
+    <div class="modal-header">
+      <h2>${t('adminModalTitle')}</h2>
+      <div style="display:flex;gap:6px">
+        <button class="sec" id="btnAdminLogout" style="font-size:12px">🔒 Lock / Sign Out</button>
+        <button data-close-modal>✕</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px">
+      <div style="background:var(--surface-2);padding:12px;border-radius:10px;text-align:center">
+        <div style="font-size:12px;color:var(--muted)">Total Members</div>
+        <div style="font-size:22px;font-weight:800">${allUsers.length}</div>
+      </div>
+      <div style="background:var(--surface-2);padding:12px;border-radius:10px;text-align:center">
+        <div style="font-size:12px;color:var(--muted)">Total Orders</div>
+        <div style="font-size:22px;font-weight:800">${ordersDB.length}</div>
+      </div>
+      <div style="background:var(--primary-soft);padding:12px;border-radius:10px;text-align:center">
+        <div style="font-size:12px;color:var(--primary)">Total Revenue (USD)</div>
+        <div style="font-size:22px;font-weight:800;color:var(--primary)">$${totalRevenue.toFixed(2)}</div>
+      </div>
+      <div style="background:var(--surface-2);padding:12px;border-radius:10px;text-align:center">
+        <div style="font-size:12px;color:var(--muted)">Shared Artworks</div>
+        <div style="font-size:22px;font-weight:800">${getShowcaseList().length}</div>
+      </div>
+    </div>
+
+    <!-- Daily Visitor Stats -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px">
+      <div style="background:linear-gradient(135deg,#ecfdf5,#d1fae5);padding:12px;border-radius:10px;text-align:center;border:1px solid #a7f3d0">
+        <div style="font-size:12px;color:#047857;font-weight:600">📅 Today Visits</div>
+        <div style="font-size:22px;font-weight:800;color:#065f46">${vStats.todayVisits}</div>
+        <div style="font-size:11px;color:#047857">${vStats.todayUnique} unique</div>
+      </div>
+      <div style="background:linear-gradient(135deg,#eff6ff,#dbeafe);padding:12px;border-radius:10px;text-align:center;border:1px solid #bfdbfe">
+        <div style="font-size:12px;color:#1d4ed8;font-weight:600">📅 Yesterday</div>
+        <div style="font-size:22px;font-weight:800;color:#1e40af">${vStats.yesterdayVisits}</div>
+        <div style="font-size:11px;color:#1d4ed8">${vStats.yesterdayUnique} unique</div>
+      </div>
+      <div style="background:var(--surface-2);padding:12px;border-radius:10px;text-align:center;grid-column:span 2">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600">📊 Last 7 Days Visitor Summary</div>
+        <div style="display:flex;gap:4px;justify-content:space-between;font-size:11px">
+          ${vStats.last7.map(d => `
+            <div style="flex:1;text-align:center;background:var(--bg);border-radius:6px;padding:4px 2px">
+              <div style="color:var(--muted);font-size:10px">${d.date.slice(5)}</div>
+              <div style="font-weight:800">${d.visits}</div>
+              <div style="color:var(--muted);font-size:9px">${d.unique}u</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin:-8px 0 14px;padding:0 2px">
+      ℹ️ 每日來客數為瀏覽器端統計（同一裝置 / 瀏覽器會被記為同一個 Unique）。適合本機與測試環境使用。若需全站真實流量，建議之後串接 Google Analytics 或 Cloudflare Analytics。
+    </p>
+
+    <div style="border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px;background:var(--bg)">
+      <h3 style="margin:0 0 8px;font-size:15px">🔒 Admin Account Security & Stealth Access</h3>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px">
+        Logged in as: <strong>${escapeHtml(adminCred.email)}</strong> (SHA-256 Encrypted)
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="form-row"><label>Update Admin Email</label><input id="updAdminEmail" value="${escapeHtml(adminCred.email)}"></div>
+        <div class="form-row"><label>New Password (leave blank to keep)</label><input type="password" id="updAdminPass" placeholder="New password (min 6 chars)"></div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:10px;cursor:pointer">
+        <input type="checkbox" id="updHideAdminBtn" style="width:auto" ${adminCred.hideBtn ? 'checked' : ''}>
+        Hide top-bar "Admin Backend" button from visitors (Access via <code>#admin</code> or <code>Ctrl+Shift+A</code>)
+      </label>
+      <button class="pri" id="btnSaveAdminSec" style="font-size:12px">🛡️ Update Admin Credentials</button>
+    </div>
+
+    <div style="border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px">
+      <h3 style="margin:0 0 10px;font-size:15px">🖼️ Upload New Coloring Page (SVG / PNG / JPG Line Art)</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div class="form-row"><label>Artwork Title</label><input id="admTitle" placeholder="e.g. Cute Unicorn"></div>
+        <div class="form-row">
+          <label>Category / Theme (choose any section)</label>
+          <select id="admCat">
+            <option value="kids">Kids / 兒童</option>
+            <option value="adult">Adult / 成人</option>
+            <option value="mandala">Mandala / 曼陀羅</option>
+            <option value="holidays">Holidays / 節慶</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label>Select Line Art File</label>
+        <input type="file" id="admFile" accept=".svg,.png,.jpg,.jpeg,image/*">
+      </div>
+      <button class="pri" id="btnAdmUpload">➕ Publish to Gallery</button>
+
+      <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong>🗂️ Manage ALL Coloring Pages (${getAllArtworks().length})</strong>
+          <span style="font-size:11px;color:var(--muted)">All categories · Built-in + uploaded</span>
+        </div>
+        <p style="font-size:11px;color:var(--muted);margin:5px 0 9px">可逐張設定「免費開放」或「取消免費」。免費圖所有訪客（包含未登入／非會員）都能直接上色，不會扣除免費試用次數或點數。也可刪除／隱藏任何圖片。</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px;max-height:280px;overflow:auto">
+          ${getAllArtworks().map(a => {
+            const previewSrc = a.dataUrl || (typeof a.svg === 'function' ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(a.svg()) : '');
+            return `
+            <div style="display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;padding:7px">
+              <img src="${previewSrc}" alt="${escapeHtml(a.title || 'Coloring page')}" loading="lazy" style="width:58px;height:58px;flex:0 0 58px;object-fit:contain;background:#fff;border:1px solid var(--border);border-radius:6px">
+              <div style="min-width:0;flex:1">
+                <div style="font-size:11px;font-weight:700;overflow-wrap:anywhere">${escapeHtml(a.title || a.en || a.zh || a.id)}</div>
+                <div style="font-size:10px;color:var(--muted)">${escapeHtml((a.cats || []).join(', '))} · ${a.id.startsWith('custom_') ? 'Uploaded' : 'Built-in'}</div>
+                ${a.fileName ? `<div style="font-size:9px;color:var(--muted);overflow-wrap:anywhere">檔案：${escapeHtml(a.fileName)}</div>` : ''}
+              </div>
+              <div style="display:flex;flex-direction:column;gap:4px;flex:0 0 auto">
+                <button data-admin-toggle-free-art="${escapeHtml(a.id)}" style="padding:3px 7px;font-size:11px;${publicFreeArtIds.includes(a.id) ? 'color:#b45309' : 'color:#059669'}">${publicFreeArtIds.includes(a.id) ? '取消免費' : '設為免費'}</button>
+                <button data-admin-delete-art="${escapeHtml(a.id)}" style="padding:3px 7px;font-size:11px;color:#ef4444">刪除</button>
+              </div>
+            </div>`}).join('') || '<p style="font-size:12px;color:var(--muted)">No coloring pages available.</p>'}
+        </div>
+      </div>
+    </div>
+
+    <div style="border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px">
+      <h3 style="margin:0 0 8px;font-size:15px"> Apple Pay & 💳 Credit Card (Stripe) Payment Links</h3>
+      <p style="font-size:12px;color:var(--muted);margin:0 0 10px">Paste your live Stripe Checkout URL below (Stripe Checkout natively supports both Apple Pay & Credit Cards):</p>
+      <div class="form-row">
+        <label>Stripe Credit Card Payment Link</label>
+        <input id="cfgStripe" value="${escapeHtml(paymentConfig.stripeLink || '')}" placeholder="https://buy.stripe.com/...">
+      </div>
+      <div class="form-row">
+        <label>Apple Pay Express Payment Link (Optional — defaults to Stripe Link if blank)</label>
+        <input id="cfgApplePay" value="${escapeHtml(paymentConfig.applePayLink || '')}" placeholder="https://buy.stripe.com/...">
+      </div>
+      <button class="teal" id="btnSavePayCfg">💾 Save Payment Links</button>
+    </div>
+
+    <div style="border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px;overflow-x:auto">
+      <h3 style="margin:0 0 8px;font-size:15px">👥 Member Accounts, Paid Status & Credits</h3>
+      <table class="tier-table">
+        <thead><tr><th>Account / Social ID</th><th>Login Via</th><th>Status</th><th>Credits</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${allUsers.map(usr => {
+            const usrPaid = isPaidMember(usr);
+            return `
+            <tr>
+              <td>${escapeHtml(displayAccountEmail(usr.email))}</td>
+              <td>${escapeHtml(usr.authProvider || 'Email')}</td>
+              <td><strong>${usrPaid ? '👑 Paid Member' : '🆓 Free'}</strong></td>
+              <td>${usr.plan === 'annual' ? 'Unlimited' : usr.credits}</td>
+              <td style="white-space:nowrap">
+                <button class="${usrPaid ? 'sec' : 'teal'}" style="padding:3px 7px;font-size:11px" data-toggle-paid="${escapeHtml(displayAccountEmail(usr.email))}">
+                  ${usrPaid ? 'Set Free' : 'Grant Paid'}
+                </button>
+                <button style="padding:3px 7px;font-size:11px" data-add-cred="${escapeHtml(displayAccountEmail(usr.email))}">+10 Credits</button>
+              </td>
+            </tr>
+          `;}).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <div style="border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px">
+      <h3 style="margin:0 0 8px;font-size:15px">🌟 Member Gallery Moderation (${getShowcaseList().length})</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px">
+        ${getShowcaseList().map(item => `
+          <div style="border:1px solid var(--border);border-radius:10px;padding:8px;background:var(--bg)">
+            <img src="${item.imageDataUrl}" style="width:100%;height:96px;object-fit:contain;background:#fff;border-radius:6px">
+            <div style="font-weight:700;font-size:12px;margin-top:4px">${escapeHtml(item.title)}</div>
+            <div style="font-size:11px;color:var(--muted)">${escapeHtml(item.author)} · ❤️ ${item.likes || 0}</div>
+            <button style="width:100%;margin-top:6px;padding:3px 6px;font-size:11px;color:#ef4444" data-del-show="${item.id}">Remove</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div style="border:1px solid var(--border);border-radius:12px;padding:14px;overflow-x:auto">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 style="margin:0;font-size:15px">💰 Revenue & Order History</h3>
+        <button class="sec" id="btnExportCsv" style="font-size:12px">📥 Export CSV</button>
+      </div>
+      ${ordersDB.length ? `
+        <table class="tier-table">
+          <thead><tr><th>Order ID</th><th>Member</th><th>Plan</th><th>Amount</th><th>Method</th><th>Date</th></tr></thead>
+          <tbody>
+            ${ordersDB.map(o => `<tr><td>${o.orderId}</td><td>${escapeHtml(displayAccountEmail(o.email))}</td><td>${escapeHtml(o.planTitle)}</td><td>$${o.amount}</td><td>${o.method}</td><td>${o.createdAt}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      ` : '<p style="font-size:12px;color:var(--muted)">No orders recorded yet.</p>'}
+    </div>
+  `);
+
+  const mBox = document.getElementById('modalBox');
+
+  document.getElementById('btnAdminLogout').onclick = () => {
+    adminUnlocked = false;
+    closeModal();
+    showToast('🔒 Admin Dashboard locked.');
+  };
+
+  document.getElementById('btnSaveAdminSec').onclick = async () => {
+    const newEmail = document.getElementById('updAdminEmail').value.trim().toLowerCase();
+    const newPass = document.getElementById('updAdminPass').value;
+    const hideBtn = document.getElementById('updHideAdminBtn').checked;
+    if (!newEmail || !newEmail.includes('@')) {
+      showToast('Please enter a valid Admin Email!');
+      return;
+    }
+    if (newPass && newPass.length < 6) {
+      showToast('New password must be at least 6 characters!');
+      return;
+    }
+    if (newPass) {
+      adminCred.passwordHash = await sha256Hex(newEmail + ':' + newPass);
+    } else if (newEmail !== adminCred.email) {
+      showToast('Please enter your password when changing Admin Email!');
+      return;
+    }
+    adminCred.email = newEmail;
+    adminCred.hideBtn = hideBtn;
+    saveJSON(STORAGE_KEYS.ADMIN_CRED, adminCred);
+    applyAdminStealthVisibility();
+    showToast('🛡️ Admin security settings updated!');
+    openAdminModal();
+  };
+
+  document.getElementById('btnAdmUpload').onclick = () => {
+    const file = document.getElementById('admFile').files[0];
+    if (!file) { showToast('Please select a line art image file first!'); return; }
+    const title = document.getElementById('admTitle').value.trim() || file.name.replace(/\.[^.]+$/, '');
+    const cat = document.getElementById('admCat').value;
+
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const randomToken = (typeof crypto !== 'undefined' && crypto.randomUUID)
+        ? crypto.randomUUID().replace(/-/g, '').slice(0, 16)
+        : Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 10);
+      const extension = (file.name.match(/\.([a-z0-9]+)$/i) || [,'img'])[1].toLowerCase();
+      const newArt = {
+        id: 'custom_' + randomToken,
+        fileName: 'artwork_' + randomToken + '.' + extension,
+        cats: [cat],
+        title,
+        dataUrl: ev.target.result
+      };
+      customArtworks.unshift(newArt);
+      saveJSON(STORAGE_KEYS.CUSTOM_ART, customArtworks);
+      pushCustomArtworkToRemote(newArt);
+      renderCategoriesAndGallery();
+      loadArtwork(newArt);
+      openAdminModal();
+      showToast('✅ New coloring page published!');
+    };
+    reader.readAsDataURL(file);
+  };
+
+  mBox.querySelectorAll('[data-admin-toggle-free-art]').forEach(btn => {
+    btn.onclick = () => {
+      const artId = btn.dataset.adminToggleFreeArt;
+      const art = getAllArtworks().find(a => a.id === artId);
+      if (!art) return;
+      if (publicFreeArtIds.includes(artId)) {
+        publicFreeArtIds = publicFreeArtIds.filter(id => id !== artId);
+        saveJSON(STORAGE_KEYS.PUBLIC_FREE_ART, publicFreeArtIds);
+        showToast(`🔒 已取消免費開放：${art.title || art.id}`);
+      } else {
+        publicFreeArtIds.push(artId);
+        saveJSON(STORAGE_KEYS.PUBLIC_FREE_ART, publicFreeArtIds);
+        showToast(`🌟 已設為免費開放：${art.title || art.id}`);
+      }
+      renderCategoriesAndGallery();
+      if (state.currentArt && state.currentArt.id === artId) updateLockOverlay();
+      openAdminModal();
+    };
+  });
+
+  mBox.querySelectorAll('[data-admin-delete-art]').forEach(btn => {
+    btn.onclick = () => {
+      const artId = btn.dataset.adminDeleteArt;
+      const art = getAllArtworks().find(a => a.id === artId);
+      if (!art) return;
+      if (!confirm(`Delete/hide "${art.title || art.id}" from the gallery?`)) return;
+      if (artId.startsWith('custom_')) {
+        customArtworks = customArtworks.filter(a => a.id !== artId);
+        saveJSON(STORAGE_KEYS.CUSTOM_ART, customArtworks);
+      } else if (!hiddenBuiltinArtIds.includes(artId)) {
+        hiddenBuiltinArtIds.push(artId);
+        saveJSON(STORAGE_KEYS.HIDDEN_BUILTIN_ART, hiddenBuiltinArtIds);
+      }
+      if (state.currentArt && state.currentArt.id === artId) {
+        state.currentArt = null;
+        state.undoStack = [];
+        state.redoStack = [];
+      }
+      renderCategoriesAndGallery();
+      openAdminModal();
+      showToast('🗑️ Coloring page removed from the gallery.');
+    };
+  });
+
+  document.getElementById('btnSavePayCfg').onclick = () => {
+    paymentConfig.stripeLink = document.getElementById('cfgStripe').value.trim();
+    paymentConfig.applePayLink = document.getElementById('cfgApplePay').value.trim();
+    saveJSON(STORAGE_KEYS.PAY_LINKS, paymentConfig);
+    showToast('💾 Apple Pay & Credit Card links saved!');
+  };
+
+  mBox.querySelectorAll('[data-toggle-paid]').forEach(btn => {
+    btn.onclick = () => {
+      const em = btn.dataset.togglePaid;
+      if (usersDB[em]) {
+        const currentlyPaid = isPaidMember(usersDB[em]);
+        if (currentlyPaid) {
+          usersDB[em].isPaidMember = false;
+          usersDB[em].plan = 'free';
+        } else {
+          usersDB[em].isPaidMember = true;
+          if (usersDB[em].plan === 'free') usersDB[em].plan = 'monthly';
+        }
+        saveUsers();
+        renderHeaderAndBadges();
+        renderToolsAndPalette();
+        updateLockOverlay();
+        openAdminModal();
+        showToast(`Updated Paid status for ${em}`);
+      }
+    };
+  });
+
+  mBox.querySelectorAll('[data-add-cred]').forEach(btn => {
+    btn.onclick = () => {
+      const em = btn.dataset.addCred;
+      if (usersDB[em]) {
+        usersDB[em].credits += 10;
+        saveUsers();
+        renderHeaderAndBadges();
+        openAdminModal();
+        showToast(`✅ Added 10 page credits to ${em}`);
+      }
+    };
+  });
+
+  mBox.querySelectorAll('[data-del-show]').forEach(btn => {
+    btn.onclick = () => {
+      const delId = btn.dataset.delShow;
+      // Local copy: remove it for real, as before.
+      const localIdx = showcaseDB.findIndex(x => x.id === delId);
+      if (localIdx >= 0) {
+        showcaseDB.splice(localIdx, 1);
+        saveJSON(STORAGE_KEYS.SHOWCASE, showcaseDB);
+      }
+      // Shared (remote) work: anon has no DELETE permission by design,
+      // so hide it in this browser only. Removing it for everyone
+      // requires deleting the row in the Supabase dashboard.
+      if (remoteShowcase.some(x => x.id === delId)) {
+        if (!hiddenShowcaseIds.includes(delId)) hiddenShowcaseIds.push(delId);
+        saveJSON(STORAGE_KEYS.HIDDEN_SHOWCASE, hiddenShowcaseIds);
+        remoteShowcase = remoteShowcase.filter(x => x.id !== delId);
+      }
+      if (state.category === 'gallery') renderMemberGallery();
+      openAdminModal();
+      showToast('Removed artwork from Member Gallery.');
+    };
+  });
+
+  document.getElementById('btnExportCsv').onclick = () => {
+    const csv = ['OrderID,Email,Plan,AmountUSD,Method,Date']
+      .concat(ordersDB.map(o => `${o.orderId},${displayAccountEmail(o.email)},"${o.planTitle}",${o.amount},${o.method},"${o.createdAt}"`))
+      .join('\n');
+    const a = document.createElement('a');
+    a.href = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(csv);
+    a.download = 'doodlefun1208-orders.csv';
+    a.click();
+  };
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+// ============================================================================
+// 12. EVENT WIRING & INITIALIZATION
+// ============================================================================
+document.getElementById('langSelect').onchange = e => {
+  currentLang = e.target.value;
+  localStorage.setItem('df1208_lang_v1', currentLang);
+  renderHeaderAndBadges();
+  renderCategoriesAndGallery();
+  renderToolsAndPalette();
+  updateLockOverlay();
+  if (state.currentArt) {
+    const catLabelsMap = t('cats');
+    document.getElementById('currentArtTag').textContent = (state.currentArt.cats || []).map(c => catLabelsMap[c] || c).join(' / ');
+  }
+};
+
+document.getElementById('btnTheme').onclick = () => {
+  const root = document.documentElement;
+  const isDark = root.getAttribute('data-theme') === 'dark';
+  root.setAttribute('data-theme', isDark ? 'light' : 'dark');
+};
+
+document.getElementById('sizeRange').oninput = e => {
+  state.size = Number(e.target.value);
+  document.getElementById('sizeVal').textContent = state.size + ' px';
+};
+
+document.getElementById('colorPicker').oninput = e => {
+  state.color = e.target.value;
+  if (state.tool === 'erase' || state.tool === 'pan') state.tool = 'fill';
+  renderToolsAndPalette();
+};
+
+document.getElementById('btnUndo').onclick = undoAction;
+document.getElementById('btnRedo').onclick = redoAction;
+document.getElementById('btnZoomIn').onclick = () => setZoom(state.zoom * 1.25);
+document.getElementById('btnZoomOut').onclick = () => setZoom(state.zoom / 1.25);
+document.getElementById('btnZoomReset').onclick = () => setZoom(1);
+document.getElementById('btnClear').onclick = () => {
+  if (!state.currentArt || !isArtUnlocked(state.currentArt.id)) return;
+  pushUndoSnapshot();
+  pCtx.fillStyle = '#ffffff';
+  pCtx.fillRect(0, 0, 1000, 1000);
+  triggerAutoSave();
+};
+
+document.getElementById('btnDownload').onclick = downloadPng;
+document.getElementById('btnPrintColored').onclick = () => printArtwork(true);
+document.getElementById('btnPrintBlank').onclick = () => printArtwork(false);
+document.getElementById('btnShare').onclick = () => openPublishArtworkModal('canvas');
+
+document.getElementById('btnShowcaseNav').onclick = () => {
+  state.category = state.category === 'gallery' ? 'all' : 'gallery';
+  renderCategoriesAndGallery();
+};
+document.getElementById('btnMgPublishCanvas').onclick = () => openPublishArtworkModal('canvas');
+document.getElementById('btnMgUploadArt').onclick = () => openPublishArtworkModal('upload');
+
+document.getElementById('btnUseFreeTrial').onclick = handleUnlockCurrentArt;
+document.getElementById('btnUnlockPaid').onclick = openPricingModal;
+document.getElementById('btnPricing').onclick = openPricingModal;
+document.getElementById('btnMember').onclick = openMemberModal;
+document.getElementById('btnLogin').onclick = () => {
+  const u = getCurrentUser();
+  if (u && u.email !== 'guest@doodlefun1208.com') openMemberModal();
+  else openLoginModal();
+};
+document.getElementById('btnAdmin').onclick = openAdminModal;
+
+document.getElementById('modalBackdrop').addEventListener('click', e => {
+  if (e.target.id === 'modalBackdrop') closeModal();
+});
+
+window.addEventListener('resize', () => setZoom(state.zoom));
+
+// Secret Admin Access (#admin hash or Ctrl+Shift+A)
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#admin') openAdminModal();
+  if (location.hash === '#login') openLoginModal();
+});
+window.addEventListener('keydown', e => {
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+    e.preventDefault();
+    openAdminModal();
+  }
+});
+
+// Boot Application
+(async () => {
+  try {
+    const { data: { session } } = await doodlefunSupabase.auth.getSession();
+    if (session?.user) await syncSupabaseUserToLocal(session.user);
+  } catch (e) { console.error('Supabase session restore failed:', e); }
+})();
+applyAdminStealthVisibility();
+handleAuthReturnErrors();
+if (location.hash === '#admin') setTimeout(openAdminModal, 200);
+if (location.hash === '#login') setTimeout(openLoginModal, 200);
+renderHeaderAndBadges();
+renderCategoriesAndGallery();
+renderToolsAndPalette();
+loadArtwork(BUILTIN_ARTWORKS[0]);
+loadRemoteArtworks();
+loadRemoteShowcase();
+</script>
+</body>
+</html>
