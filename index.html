@@ -1562,6 +1562,8 @@ async function loadRemoteArtworks() {
     if (!res.ok) return;
     const rows = await res.json();
     if (!Array.isArray(rows)) return;
+    rows.sort((a, b) => String(b.publish_date).localeCompare(String(a.publish_date))
+      || ((b.cats || []).includes('holidays') ? 1 : 0) - ((a.cats || []).includes('holidays') ? 1 : 0));
     remoteArtworks = rows
       .filter(r => r && r.id && r.title && typeof r.svg === 'string'
         && (r.svg.trim().startsWith('<svg') || r.svg.startsWith('data:image/')))
